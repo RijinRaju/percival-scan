@@ -3,12 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Percival landing page</title>
-<meta name="claude:search" content="Minimal landing page for Percival, a local security scanner for AI-built apps. A black page with white type and a warm yellow-to-orange gradient, a short scan result card, three steps, what it finds, a privacy note, pricing with Free, a $9 Launch Pass and $12 Pro, and FAQ. Clean developer tool homepage.">
-<meta name="description" content="Percival finds security holes in your AI-built app before you deploy. It runs on your laptop, proves each bug with a real attack, and your coding agent fixes it.">
+<title>Percival: Security Scanner for AI-Built Apps</title>
+<meta name="claude:search" content="Minimal landing page for Percival, a local security scanner for AI-built apps. A black page with white type and a warm yellow-to-orange gradient, a short scan result card, three steps, install steps, what it finds, a privacy note, pricing with Free, a $9 Launch Pass and $12 Pro, and FAQ. Clean developer tool homepage.">
+<meta name="description" content="Find security holes in apps built with Cursor, Claude Code and Lovable before you deploy. Percival runs on your laptop, proves each bug with a real attack, and your coding agent fixes it.">
+<link rel="canonical" href="https://percivalhq.dev/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Percival">
+<meta property="og:url" content="https://percivalhq.dev/">
 <meta property="og:title" content="Percival: find security holes in your AI-built app before you deploy">
 <meta property="og:description" content="Runs on your laptop. Proves each bug with a real attack. Your coding agent fixes it.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23000'/%3E%3Cpath fill-rule='evenodd' fill='%23fff' d='M17 11H47V37H27V53H17ZM27 20V28H37V20Z'/%3E%3Crect x='27' y='20' width='10' height='8' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://percivalhq.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Percival: find security holes in your AI-built app before you deploy">
+<meta name="twitter:description" content="Runs on your laptop. Proves each bug with a real attack. Your coding agent fixes it.">
+<meta name="twitter:image" content="https://percivalhq.dev/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Percival","url":"https://percivalhq.dev/","applicationCategory":"SecurityApplication","operatingSystem":"macOS, Linux, Windows",
+"description":"Local security scanner for apps built with AI coding tools. Finds leaked keys, cross-user data access, unprotected routes and fake packages, proves them with real requests, and hands fixes to your coding agent over MCP.",
+"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Launch Pass","price":"9","priceCurrency":"USD"},{"@type":"Offer","name":"Pro","price":"12","priceCurrency":"USD"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do I need to know about security?","acceptedAnswer":{"@type":"Answer","text":"No. Percival explains each issue in plain English, and your coding agent writes the fix. You review and approve."}},
+{"@type":"Question","name":"Does my code get uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Percival runs entirely on your laptop. It never uploads your code or your .env file."}},
+{"@type":"Question","name":"Do I need an OpenAI or Claude API key?","acceptedAnswer":{"@type":"Answer","text":"No. Percival finds issues without AI. The fixes happen in the coding agent you already use, so there's no extra cost."}},
+{"@type":"Question","name":"How do I activate a paid plan?","acceptedAnswer":{"@type":"Answer","text":"After checkout you get a licence key by email. Run percivalhq activate followed by your key, and the paid features unlock on that machine."}}]}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23000'/%3E%3Cpath fill-rule='evenodd' fill='%23fff' d='M17 11H47V37H27V53H17ZM27 20V28H37V20Z'/%3E%3Crect x='27' y='20' width='10' height='8' fill='%23ff7a1a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -121,6 +146,13 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:13.
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
+.inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px;text-align:left}
+@media(max-width:820px){.inst{grid-template-columns:minmax(0,1fr)}}
+.inst pre,.after pre{background:#000;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--ink);margin-top:4px}
+.inst .card p{margin-top:12px}
+.after{max-width:640px;margin:36px auto 0;text-align:left;border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--card)}
+.after p{color:var(--soft);font-size:15px;margin:8px 0}
+.sub a{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -135,7 +167,7 @@ footer a:hover{color:var(--ink)}
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="btn pri" href="#pricing" data-link="access">Get early access</a>
+      <a class="btn pri" href="#install" data-umami-event="nav-start-free">Start free</a>
     </div>
   </div>
 </nav>
@@ -146,10 +178,10 @@ footer a:hover{color:var(--ink)}
     <h1>Find security holes in your AI-built app <span class="g">before you deploy</span></h1>
     <p class="sub">Percival runs on your laptop, attacks your app the way a hacker would, and shows you exactly what's exposed. Your coding agent fixes it for you.</p>
     <div class="row">
-      <a class="btn pri" href="#pricing" data-link="access">Get early access</a>
-      <a class="btn" href="#how">See how it works</a>
+      <a class="btn pri" href="#install" data-umami-event="hero-start-free">Start free</a>
+      <a class="btn" href="#how" data-umami-event="hero-how">See how it works</a>
     </div>
-    <div class="cmd"><code id="cmd"><span>$</span> uvx percivalhq scan</code><button type="button" id="copy">Copy</button></div>
+    <div class="cmd"><code id="cmd"><span>$</span> uvx percivalhq scan</code><button type="button" id="copy" data-umami-event="copy-scan-command">Copy</button></div>
 
     <div class="shot" aria-label="Example scan result">
       <div class="bar"><i></i><i></i><i></i><span>percival scan · my-saas-app</span></div>
@@ -208,6 +240,18 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
+<section class="band" id="install" style="padding-top:0">
+  <div class="wrap center">
+    <h2>Start free in two minutes</h2>
+    <p class="sub" style="margin-top:16px">You need <a href="https://docs.astral.sh/uv/getting-started/installation/" rel="noopener">uv</a> and Docker. No account, no API key.</p>
+    <div class="inst">
+      <div class="card"><span class="n">With Claude Code</span><pre><code>claude mcp add percival -- uvx percivalhq mcp</code></pre><p>Then ask: “Run a security check on this app.”</p></div>
+      <div class="card"><span class="n">In any terminal</span><pre><code>uvx percivalhq scan</code></pre><p>Run it from your project folder.</p></div>
+    </div>
+    <p class="fine">Percival is in early access and is being published to PyPI now. If the command isn't found yet, check back shortly.</p>
+  </div>
+</section>
+
 <section class="band" id="pricing" style="padding-top:0">
   <div class="wrap center">
     <h2>Simple pricing</h2>
@@ -218,24 +262,25 @@ footer a:hover{color:var(--ink)}
         <div class="price">$0</div>
         <p>For trying it on any project.</p>
         <ul><li>Unlimited leaked-key and package checks</li><li>3 full attack scans a month</li><li>Works with your coding agent</li></ul>
-        <a class="btn" href="#pricing" data-link="access">Get early access</a>
+        <a class="btn" href="#install" data-umami-event="plan-free">Start free</a>
       </div>
       <div class="plan hot">
         <div class="t"><h3>Launch Pass</h3><span class="badge">Best for launch</span></div>
         <div class="price">$9<small> one-time</small></div>
         <p>Make one app safe before you launch it.</p>
         <ul><li>Unlimited attack scans on one project for 14 days</li><li>Automatic fix and re-check</li><li>Downloadable security report</li><li>No subscription</li></ul>
-        <a class="btn pri" href="#pricing" data-link="launch">Get Launch Pass</a>
+        <a class="btn pri" href="https://buy.polar.sh/polar_cl_UxcPwqp6xyrE2q5bq6g7s0mdL8goGKoykzot84ImSYw" rel="noopener" data-umami-event="checkout-launch-pass">Get Launch Pass</a>
       </div>
       <div class="plan">
         <div class="t"><h3>Pro</h3></div>
         <div class="price">$12<small> /month</small></div>
         <p>For founders shipping every week. Or $99 a year.</p>
         <ul><li>Unlimited projects and attack scans</li><li>Automatic fix and re-check</li><li>Downloadable security reports</li></ul>
-        <a class="btn" href="#pricing" data-link="pro">Start Pro</a>
+        <a class="btn" href="https://buy.polar.sh/polar_cl_2tXEb84iviDn4ko90eiMAEBBwHpMfQ70uMmt53UmWyM" rel="noopener" data-umami-event="checkout-pro">Start Pro</a>
       </div>
     </div>
-    <p class="fine">Prices in USD. Pro can be cancelled anytime.</p>
+    <p class="fine">Prices in USD. Pro can be cancelled anytime. Secure checkout by Polar.</p>
+    <div class="after"><h3>After you buy</h3><p>Your licence key arrives by email. Activate it on your machine:</p><pre><code>uvx percivalhq activate &lt;your-key&gt;</code></pre><p>That's it. The paid features unlock, and your key works on your own machines.</p></div>
   </div>
 </section>
 
@@ -246,6 +291,7 @@ footer a:hover{color:var(--ink)}
       <details><summary>Do I need to know about security?</summary><p>No. Percival explains each issue in plain English, and your coding agent writes the fix. You review and approve.</p></details>
       <details><summary>Does my code get uploaded anywhere?</summary><p>No. Percival runs entirely on your laptop. It never uploads your code or your .env file.</p></details>
       <details><summary>Do I need an OpenAI or Claude API key?</summary><p>No. Percival finds issues without AI. The fixes happen in the coding agent you already use, so there's no extra cost.</p></details>
+      <details><summary>How do I activate a paid plan?</summary><p>After checkout you get a licence key by email. Run <code>uvx percivalhq activate &lt;your-key&gt;</code> and the paid features unlock on that machine.</p></details>
       <details><summary>What do I need installed?</summary><p>uv (a one-line install) and Docker. Percival supports Next.js, React, Express and FastAPI apps, including Supabase and Stripe.</p></details>
     </div>
   </div>
@@ -256,8 +302,8 @@ footer a:hover{color:var(--ink)}
     <h2>Ship it. <span class="g">Safely.</span></h2>
     <p class="sub">Run one scan before your next deploy. It takes a minute and might save your launch.</p>
     <div class="row">
-      <a class="btn pri" href="#pricing" data-link="access">Get early access</a>
-      <a class="btn" href="#pricing" data-link="launch">Launch Pass, $9</a>
+      <a class="btn pri" href="#install" data-umami-event="cta-start-free">Start free</a>
+      <a class="btn" href="https://buy.polar.sh/polar_cl_UxcPwqp6xyrE2q5bq6g7s0mdL8goGKoykzot84ImSYw" rel="noopener" data-umami-event="cta-launch-pass">Launch Pass, $9</a>
     </div>
   </div>
 </section>
@@ -265,17 +311,18 @@ footer a:hover{color:var(--ink)}
 <footer>
   <div class="wrap">
     <span>© Percival</span>
-    <span><a href="#privacy">Privacy</a> · <a href="#pricing">Pricing</a> · <a href="#pricing" data-link="contact">Contact</a></span>
+    <span><a href="#privacy">Privacy</a> · <a href="#pricing">Pricing</a> · <a href="https://github.com/RijinRaju/percival-scan/issues" rel="noopener" data-umami-event="footer-contact">Contact</a></span>
   </div>
 </footer>
 
 <script>
 {
-  // Fill these in before deploying. Empty links fall back to the pricing section.
-  const LINKS = { access: "", launch: "", pro: "", contact: "" };
-  for (const a of document.querySelectorAll("a[data-link]")) {
-    const u = LINKS[a.dataset.link];
-    if (u) a.href = u;
+  // Analytics: Umami Cloud (cookieless). Paste the website ID from cloud.umami.is to switch it on.
+  const UMAMI_ID = "";
+  if (UMAMI_ID) {
+    const t = document.createElement("script");
+    t.defer = true; t.src = "https://cloud.umami.is/script.js"; t.dataset.websiteId = UMAMI_ID;
+    document.head.appendChild(t);
   }
   const btn = document.getElementById("copy");
   btn.addEventListener("click", async () => {
