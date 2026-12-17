@@ -154,6 +154,8 @@ footer a:hover{color:var(--ink)}
 .after p{color:var(--soft);font-size:15px;margin:8px 0}
 .sub a{color:var(--ink)}
 </style>
+<!-- Analytics: Umami Cloud (cookieless, no banner needed) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f9bb66a2-b641-4eef-b996-7d9be3f3c8c2"></script>
 </head>
 <body>
 
@@ -317,13 +319,6 @@ footer a:hover{color:var(--ink)}
 
 <script>
 {
-  // Analytics: Umami Cloud (cookieless). Paste the website ID from cloud.umami.is to switch it on.
-  const UMAMI_ID = "f9bb66a2-b641-4eef-b996-7d9be3f3c8c2";
-  if (UMAMI_ID) {
-    const t = document.createElement("script");
-    t.defer = true; t.src = "https://cloud.umami.is/script.js"; t.dataset.websiteId = UMAMI_ID;
-    document.head.appendChild(t);
-  }
   const btn = document.getElementById("copy");
   btn.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText("uvx percivalhq scan"); btn.textContent = "Copied"; }
