@@ -30,7 +30,8 @@
 {"@type":"Question","name":"Do I need to know about security?","acceptedAnswer":{"@type":"Answer","text":"No. Percival explains each issue in plain English, and your coding agent writes the fix. You review and approve."}},
 {"@type":"Question","name":"Does my code get uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Percival runs entirely on your laptop. It never uploads your code or your .env file."}},
 {"@type":"Question","name":"Do I need an OpenAI or Claude API key?","acceptedAnswer":{"@type":"Answer","text":"No. Percival finds issues without AI. The fixes happen in the coding agent you already use, so there's no extra cost."}},
-{"@type":"Question","name":"How do I activate a paid plan?","acceptedAnswer":{"@type":"Answer","text":"After checkout you get a licence key by email. Run percivalhq activate followed by your key, and the paid features unlock on that machine."}}]}]}
+{"@type":"Question","name":"How do I activate a paid plan?","acceptedAnswer":{"@type":"Answer","text":"After checkout you get a licence key by email. Run percivalhq activate followed by your key, and the paid features unlock on that machine."}},
+{"@type":"Question","name":"Can I cancel or get a refund?","acceptedAnswer":{"@type":"Answer","text":"Pro: cancel anytime from the Polar customer portal. You keep Pro until the end of the period you've paid for and won't be charged again. We don't give partial refunds for the current period. Launch Pass: a one-time payment with no renewal. It isn't refundable once purchased."}}]}]}
 </script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23000'/%3E%3Cpath fill-rule='evenodd' fill='%23fff' d='M17 11H47V37H27V53H17ZM27 20V28H37V20Z'/%3E%3Crect x='27' y='20' width='10' height='8' fill='%23ff7a1a'/%3E%3C/svg%3E">
@@ -281,7 +282,7 @@ footer a:hover{color:var(--ink)}
         <a class="btn" href="https://buy.polar.sh/polar_cl_2tXEb84iviDn4ko90eiMAEBBwHpMfQ70uMmt53UmWyM" rel="noopener" data-umami-event="checkout-pro">Start Pro</a>
       </div>
     </div>
-    <p class="fine">Prices in USD. Pro can be cancelled anytime. Secure checkout by Polar.</p>
+    <p class="fine">Prices in USD. Cancel Pro anytime; no partial refunds for the current period. Launch Pass is non-refundable. Secure checkout by Polar.</p>
     <div class="after"><h3>After you buy</h3><p>Your licence key arrives by email. Activate it on your machine:</p><pre><code>uvx percivalhq activate &lt;your-key&gt;</code></pre><p>That's it. The paid features unlock, and your key works on your own machines.</p></div>
   </div>
 </section>
@@ -294,6 +295,7 @@ footer a:hover{color:var(--ink)}
       <details><summary>Does my code get uploaded anywhere?</summary><p>No. Percival runs entirely on your laptop. It never uploads your code or your .env file.</p></details>
       <details><summary>Do I need an OpenAI or Claude API key?</summary><p>No. Percival finds issues without AI. The fixes happen in the coding agent you already use, so there's no extra cost.</p></details>
       <details><summary>How do I activate a paid plan?</summary><p>After checkout you get a licence key by email. Run <code>uvx percivalhq activate &lt;your-key&gt;</code> and the paid features unlock on that machine.</p></details>
+      <details><summary>Can I cancel or get a refund?</summary><p><strong>Pro:</strong> cancel anytime from the <a href="https://polar.sh/percival/portal" rel="noopener">Polar customer portal</a> (the link is also in your receipt email). You keep Pro until the end of the month or year you've paid for, and you won't be charged again. We don't give partial refunds for the current period.<br><strong>Launch Pass:</strong> a one-time $9 payment with no renewal, so there's nothing to cancel. It isn't refundable once purchased.<br>If something went wrong with a payment, <a href="https://github.com/RijinRaju/percival-scan/issues" rel="noopener">contact us</a>.</p></details>
       <details><summary>What do I need installed?</summary><p>uv (a one-line install) and Docker. Percival supports Next.js, React, Express and FastAPI apps, including Supabase and Stripe.</p></details>
     </div>
   </div>
