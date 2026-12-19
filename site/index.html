@@ -24,14 +24,16 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"SoftwareApplication","name":"Percival","url":"https://percivalhq.dev/","applicationCategory":"SecurityApplication","operatingSystem":"macOS, Linux, Windows",
-"description":"Local security scanner for apps built with AI coding tools. Finds leaked keys, cross-user data access, unprotected routes and fake packages, proves them with real requests, and hands fixes to your coding agent over MCP.",
+"description":"Local security scanner for apps built with AI coding tools. Finds leaked keys, cross-user data access, unprotected routes, injection, fake packages and vulnerable dependencies, proves them with real requests, and hands fixes to your coding agent over MCP.",
 "offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Launch Pass","price":"9","priceCurrency":"USD"},{"@type":"Offer","name":"Pro","price":"12","priceCurrency":"USD"}]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Do I need to know about security?","acceptedAnswer":{"@type":"Answer","text":"No. Percival explains each issue in plain English, and your coding agent writes the fix. You review and approve."}},
 {"@type":"Question","name":"Does my code get uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Percival runs entirely on your laptop. It never uploads your code or your .env file."}},
 {"@type":"Question","name":"Do I need an OpenAI or Claude API key?","acceptedAnswer":{"@type":"Answer","text":"No. Percival finds issues without AI. The fixes happen in the coding agent you already use, so there's no extra cost."}},
 {"@type":"Question","name":"How do I activate a paid plan?","acceptedAnswer":{"@type":"Answer","text":"After checkout you get a licence key by email. Run percivalhq activate followed by your key, and the paid features unlock on that machine."}},
-{"@type":"Question","name":"Can I cancel or get a refund?","acceptedAnswer":{"@type":"Answer","text":"Pro: cancel anytime from the Polar customer portal. You keep Pro until the end of the period you've paid for and won't be charged again. We don't give partial refunds for the current period. Launch Pass: a one-time payment with no renewal. It isn't refundable once purchased."}}]}]}
+{"@type":"Question","name":"Can I cancel or get a refund?","acceptedAnswer":{"@type":"Answer","text":"Pro: cancel anytime from the Polar customer portal. You keep Pro until the end of the period you've paid for and won't be charged again. We don't give partial refunds for the current period. Launch Pass: a one-time payment with no renewal. It isn't refundable once purchased."}},
+{"@type":"Question","name":"Can a scan change or delete my data?","acceptedAnswer":{"@type":"Answer","text":"The attack checks only send GET, HEAD and OPTIONS requests and never send destructive queries. Still, point it at a local or staging database, not production."}},
+{"@type":"Question","name":"What do I need installed?","acceptedAnswer":{"@type":"Answer","text":"Only uv. If Docker is running, Percival tests your app in a container. Without it, Percival starts your app on 127.0.0.1 with fake keys, so your dependencies need to be installed. Supports Next.js, React, Express and FastAPI apps, including Supabase and Stripe."}}]}]}
 </script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23000'/%3E%3Cpath fill-rule='evenodd' fill='%23fff' d='M17 11H47V37H27V53H17ZM27 20V28H37V20Z'/%3E%3Crect x='27' y='20' width='10' height='8' fill='%23ff7a1a'/%3E%3C/svg%3E">
@@ -220,11 +222,14 @@ footer a:hover{color:var(--ink)}
     <p class="sub" style="margin-top:16px">Your app works fine in the demo. These are the holes that don't show up until someone goes looking.</p>
     <div class="finds" style="text-align:left">
       <div><h3>Other users' data</h3><p>Logged-in users can read or change data that isn't theirs.</p></div>
-      <div><h3>Leaked API keys</h3><p>Secret keys for Supabase, Stripe or OpenAI shipped to the browser.</p></div>
+      <div><h3>Leaked API keys</h3><p>Secret keys for Supabase, Stripe or OpenAI shipped to the browser, and private key files committed to git.</p></div>
       <div><h3>Unprotected routes</h3><p>Admin and API endpoints that answer without a login.</p></div>
       <div><h3>Fake packages</h3><p>Dependencies your AI invented that someone has since published with malicious code.</p></div>
-      <div><h3>Injection</h3><p>Form fields and URLs that let attackers run their own database queries.</p></div>
+      <div><h3>Injection</h3><p>URLs and parameters that let attackers run their own SQL or NoSQL queries.</p></div>
       <div><h3>Exposed errors</h3><p>Error pages that reveal file paths, queries or secrets.</p></div>
+      <div><h3>XSS and SSRF</h3><p>Pages that echo attacker input as HTML, and servers that fetch any URL they're given.</p></div>
+      <div><h3>Known vulnerabilities</h3><p>Package versions in your lockfile with published CVEs, and the version to upgrade to.</p></div>
+      <div><h3>Weak sessions</h3><p>Guessable JWT secrets, loose session cookies, open CORS, missing CSRF protection and security headers.</p></div>
     </div>
   </div>
 </section>
@@ -238,7 +243,7 @@ footer a:hover{color:var(--ink)}
     <ul>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff6a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><h3>Nothing uploaded</h3><p>No account access to your repo, no cloud scan, no staging URL.</p></div></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff6a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><div><h3>Your real keys stay safe</h3><p>Percival tests with fake keys, so nothing real is ever at risk.</p></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff6a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><div><h3>Deleted after every scan</h3><p>The test copy of your app is wiped as soon as the scan finishes.</p></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff6a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><div><h3>Cleaned up after every scan</h3><p>The test container is wiped, or your app is stopped, as soon as the scan finishes.</p></div></li>
     </ul>
   </div>
 </section>
@@ -246,12 +251,11 @@ footer a:hover{color:var(--ink)}
 <section class="band" id="install" style="padding-top:0">
   <div class="wrap center">
     <h2>Start free in two minutes</h2>
-    <p class="sub" style="margin-top:16px">You need <a href="https://docs.astral.sh/uv/getting-started/installation/" rel="noopener">uv</a> and Docker. No account, no API key.</p>
+    <p class="sub" style="margin-top:16px">You need <a href="https://docs.astral.sh/uv/getting-started/installation/" rel="noopener">uv</a>. Docker is optional. No account, no API key.</p>
     <div class="inst">
       <div class="card"><span class="n">With Claude Code</span><pre><code>claude mcp add percival -- uvx percivalhq mcp</code></pre><p>Then ask: “Run a security check on this app.”</p></div>
       <div class="card"><span class="n">In any terminal</span><pre><code>uvx percivalhq scan</code></pre><p>Run it from your project folder.</p></div>
     </div>
-    <p class="fine">Percival is in early access and is being published to PyPI now. If the command isn't found yet, check back shortly.</p>
   </div>
 </section>
 
@@ -296,7 +300,8 @@ footer a:hover{color:var(--ink)}
       <details><summary>Do I need an OpenAI or Claude API key?</summary><p>No. Percival finds issues without AI. The fixes happen in the coding agent you already use, so there's no extra cost.</p></details>
       <details><summary>How do I activate a paid plan?</summary><p>After checkout you get a licence key by email. Run <code>uvx percivalhq activate &lt;your-key&gt;</code> and the paid features unlock on that machine.</p></details>
       <details><summary>Can I cancel or get a refund?</summary><p><strong>Pro:</strong> cancel anytime from the <a href="https://polar.sh/percival/portal" rel="noopener">Polar customer portal</a> (the link is also in your receipt email). You keep Pro until the end of the month you've paid for, and you won't be charged again. We don't give partial refunds for the current period.<br><strong>Launch Pass:</strong> a one-time $9 payment with no renewal, so there's nothing to cancel. It isn't refundable once purchased.<br>If something went wrong with a payment, <a href="https://github.com/RijinRaju/percival-scan/issues" rel="noopener">contact us</a>.</p></details>
-      <details><summary>What do I need installed?</summary><p>uv (a one-line install) and Docker. Percival supports Next.js, React, Express and FastAPI apps, including Supabase and Stripe.</p></details>
+      <details><summary>Can a scan change or delete my data?</summary><p>The attack checks only send GET, HEAD and OPTIONS requests and never send destructive queries. Still, point it at a local or staging database, not production.</p></details>
+      <details><summary>What do I need installed?</summary><p>Only uv (a one-line install). If Docker is running, Percival tests your app in a container. Without it, Percival starts your app on 127.0.0.1 with fake keys, so your dependencies need to be installed. Percival supports Next.js, React, Express and FastAPI apps, including Supabase and Stripe.</p></details>
     </div>
   </div>
 </section>
