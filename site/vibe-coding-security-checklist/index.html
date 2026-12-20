@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe Coding Security Checklist: 12 Checks Before You Deploy</title>
+<meta name="description" content="A plain-English security checklist for apps built with Cursor, Claude Code, Lovable, Bolt or v0. 12 checks to run before you deploy, and how to automate them for free.">
+<link rel="canonical" href="https://percivalhq.dev/vibe-coding-security-checklist/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Percival">
+<meta property="og:url" content="https://percivalhq.dev/vibe-coding-security-checklist/">
+<meta property="og:title" content="Vibe Coding Security Checklist: 12 Checks Before You Deploy">
+<meta property="og:description" content="A plain-English security checklist for apps built with Cursor, Claude Code, Lovable, Bolt or v0. 12 checks to run before you deploy, and how to automate them for free.">
+<meta property="og:image" content="https://percivalhq.dev/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vibe Coding Security Checklist: 12 Checks Before You Deploy">
+<meta name="twitter:description" content="A plain-English security checklist for apps built with Cursor, Claude Code, Lovable, Bolt or v0. 12 checks to run before you deploy, and how to automate them for free.">
+<meta name="twitter:image" content="https://percivalhq.dev/og.png?v=2">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://percivalhq.dev/#org", "name": "Percival", "url": "https://percivalhq.dev/", "logo": "https://percivalhq.dev/favicon.svg", "sameAs": ["https://pypi.org/project/percivalhq/", "https://github.com/RijinRaju/percival-scan"]}, {"@type": "TechArticle", "headline": "Vibe coding security checklist: 12 checks before you deploy", "description": "A plain-English security checklist for apps built with Cursor, Claude Code, Lovable, Bolt or v0. 12 checks to run before you deploy, and how to automate them for free.", "url": "https://percivalhq.dev/vibe-coding-security-checklist/", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@id": "https://percivalhq.dev/#org"}, "publisher": {"@id": "https://percivalhq.dev/#org"}, "about": {"@type": "SoftwareApplication", "name": "Percival", "url": "https://percivalhq.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://percivalhq.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://percivalhq.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "Vibe coding security checklist", "item": "https://percivalhq.dev/vibe-coding-security-checklist/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the biggest security risk in vibe-coded apps?", "acceptedAnswer": {"@type": "Answer", "text": "Users being able to read or change other users' data (IDOR), followed by secret keys shipped to the browser. Both are invisible in a demo and easy to exploit."}}, {"@type": "Question", "name": "Can my coding agent check its own code for security issues?", "acceptedAnswer": {"@type": "Answer", "text": "It can review code, but it can't prove an issue exists without running the app and attacking it. A scanner that sends real requests gives the agent evidence to fix and a way to confirm the fix worked."}}, {"@type": "Question", "name": "Is there a free vibe coding security scanner?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Percival is free with no account: run uvx percivalhq scan in your project folder."}}]}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/page.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f9bb66a2-b641-4eef-b996-7d9be3f3c8c2"></script>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="/" aria-label="Percival home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" fill="#fff" d="M17 11H47V37H27V53H17ZM27 20V28H37V20Z"/><rect x="27" y="20" width="10" height="8" fill="#ff7a1a"/></svg>Percival</a>
+<div class="links"><a href="/guides/">Guides</a><a href="/faq/">FAQ</a><a class="btn" href="/#install" data-umami-event="subpage-nav-start">Start free</a></div>
+</div></nav>
+<main>
+<div class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Vibe coding security checklist</div>
+<h1>Vibe coding security checklist: 12 checks before you deploy</h1>
+<p class="meta">Updated 20 December 2026</p>
+<p class="lede">Before you deploy an app you built with an AI coding tool, check twelve things: secret keys in the browser bundle, committed .env files, users reading each other&#x27;s data, API routes with no login, injection, invented packages, known CVEs, error pages that leak, XSS and SSRF, session and JWT settings, CORS, and security headers. You can check all twelve in about a minute with a free local scanner.</p>
+
+<p>AI coding tools are good at making features work. They are much worse at the parts nobody sees in a demo: who is allowed to read which row, which key is safe to ship to the browser, and what happens when someone sends a request your UI never would. The list below covers the mistakes that show up again and again in apps built with Cursor, Claude Code, Lovable, Bolt, v0 and Replit.</p>
+
+<h2>1. No secret keys in the browser</h2>
+<p>Anything in your frontend bundle is public. A Supabase <code>service_role</code> key, a Stripe secret key (<code>sk_live_</code>), or an OpenAI or Anthropic key in client code gives anyone full access. Watch for secrets in variables prefixed <code>NEXT_PUBLIC_</code> or <code>VITE_</code>, because those prefixes tell the build to ship them to every visitor. Read more: <a href="/supabase-service-role-key-exposed/">Supabase service role key exposed</a>.</p>
+
+<h2>2. No .env or key files in git</h2>
+<p>Check that <code>.env</code>, <code>.env.local</code>, <code>.pem</code> and <code>.key</code> files and cloud service-account JSON files are in <code>.gitignore</code> and not in your git history. A key that was ever pushed to a public repo should be rotated, not just deleted.</p>
+
+<h2>3. Users can't read each other's data (IDOR)</h2>
+<p>This is the most damaging bug in AI-built apps. Log in as user A, copy the URL of something user A owns, such as <code>/api/invoices/42</code>, and request it as user B and with no login. If it answers, any user can read any record. Read more: <a href="/idor-check/">How to check for IDOR</a>.</p>
+
+<h2>4. Every API route checks login</h2>
+<p>AI tools often protect the page but not the API behind it. Call each <code>/api/</code> route directly without a session cookie or token. Anything that returns data should answer 401 or 403.</p>
+
+<h2>5. No SQL or NoSQL injection</h2>
+<p>Look for SQL built by joining strings, and for MongoDB filters built straight from <code>req.query</code> or <code>req.body</code>. A request like <code>?email[$ne]=</code> can turn a lookup into “return everyone”.</p>
+
+<h2>6. Every package actually exists</h2>
+<p>AI models sometimes invent package names. Attackers publish malicious packages under those names, which is called slopsquatting. Check that each dependency exists, is not a typo of a popular package, and is not brand new and unknown. Read more: <a href="/ai-hallucinated-packages/">AI-hallucinated packages</a>.</p>
+
+<h2>7. No dependencies with known CVEs</h2>
+<p>Check the exact versions in your lockfile against published advisories, and upgrade the ones with fixes available.</p>
+
+<h2>8. Error pages don't leak</h2>
+<p>Stack traces, SQL errors and file paths in a production response tell an attacker how your app is built. Production errors should be generic.</p>
+
+<h2>9. No XSS, SSRF or open redirects</h2>
+<p>Watch for <code>dangerouslySetInnerHTML</code> or <code>v-html</code> with user input, servers that <code>fetch()</code> any URL a user gives them, and redirect parameters that accept any domain.</p>
+
+<h2>10. Sessions and JWTs are signed properly</h2>
+<p>Session cookies should be <code>HttpOnly</code>, <code>Secure</code> and <code>SameSite</code>. JWT secrets must be long and random, never <code>secret</code> or <code>changeme</code>, and the server must reject tokens with <code>alg: none</code> or a broken signature.</p>
+
+<h2>11. CORS is not wide open</h2>
+<p>A server that reflects any <code>Origin</code> header back, or allows <code>null</code>, while also allowing credentials lets any website make logged-in requests as your users.</p>
+
+<h2>12. Security headers are set</h2>
+<p>Set a Content-Security-Policy, <code>X-Frame-Options</code> or <code>frame-ancestors</code>, <code>X-Content-Type-Options: nosniff</code>, a Referrer-Policy and HSTS, and hide framework version banners.</p>
+
+<h2>How to automate this checklist</h2>
+<p>Doing all twelve by hand takes an afternoon. Percival runs them for you: the static checks finish in seconds, then it starts your app on <code>127.0.0.1</code> (in Docker when available) with fake keys and sends real, read-only requests to prove each issue. If you use Claude Code, Cursor or Windsurf, the agent gets the findings over MCP, writes the fixes, and asks Percival to re-attack until each one is closed.</p>
+<p>To block a deploy when something serious is found, add this to your deploy script or CI:</p>
+<pre><code>uvx percivalhq scan --static-only --fail-on high</code></pre>
+<div class="try">
+<h2>Check your app in one command</h2>
+<p>Percival is a free security scanner that runs on your laptop. It reads your code, starts a private copy of your app with fake keys, attacks it, and hands each proven issue to your coding agent to fix.</p>
+<pre><code>uvx percivalhq scan</code></pre>
+<p>Or connect it to Claude Code: <code>claude mcp add percival -- uvx percivalhq mcp</code>, then ask “Run a security check on this app.”</p>
+<p><a class="btn" href="/#install" data-umami-event="guide-start-vibe-coding-security-checklist">Start free</a></p>
+</div><h2>Questions</h2>
+<details><summary>What is the biggest security risk in vibe-coded apps?</summary><p>Users being able to read or change other users&#x27; data (IDOR), followed by secret keys shipped to the browser. Both are invisible in a demo and easy to exploit.</p></details>
+<details><summary>Can my coding agent check its own code for security issues?</summary><p>It can review code, but it can&#x27;t prove an issue exists without running the app and attacking it. A scanner that sends real requests gives the agent evidence to fix and a way to confirm the fix worked.</p></details>
+<details><summary>Is there a free vibe coding security scanner?</summary><p>Yes. Percival is free with no account: run uvx percivalhq scan in your project folder.</p></details>
+<h2>Related guides</h2><div class="cards"><a href="/supabase-service-role-key-exposed/"><b>Supabase service role key exposed in the frontend</b><span>Find secret keys shipped to the browser, and rotate them.</span></a><a href="/lovable-app-security/"><b>Is my Lovable app secure? How to check a Lovable, Bolt or v0 app</b><span>Check an app from Lovable, Bolt, v0 or Replit before launch.</span></a><a href="/security-mcp-server/"><b>A security MCP server for Claude Code, Cursor and Windsurf</b><span>Let your coding agent scan, fix and re-test security issues.</span></a><a href="/idor-check/"><b>How to check if users can see other users&#x27; data (IDOR)</b><span>Test whether one user can read another user&#x27;s records.</span></a></div>
+</main>
+<footer><div class="wrap">
+<span>© Percival · Free security scanner for AI-built apps</span>
+<span><a href="/">Home</a> · <a href="/guides/">Guides</a> · <a href="/vibe-coding-security-checklist/">Checklist</a> · <a href="/alternatives/">Compare</a> · <a href="/faq/">FAQ</a> · <a href="https://pypi.org/project/percivalhq/" rel="noopener">PyPI</a> · <a href="/#report">Report an issue</a></span>
+</div></footer>
+</body>
+</html>

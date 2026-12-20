@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe Coding Security Scanners Compared: Percival vs Alternatives</title>
+<meta name="description" content="How the main kinds of security scanner for AI-built apps compare: URL scanners, repo-upload scanners, code and dependency platforms, built-in builder scans, and Percival.">
+<link rel="canonical" href="https://percivalhq.dev/alternatives/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Percival">
+<meta property="og:url" content="https://percivalhq.dev/alternatives/">
+<meta property="og:title" content="Vibe Coding Security Scanners Compared: Percival vs Alternatives">
+<meta property="og:description" content="How the main kinds of security scanner for AI-built apps compare: URL scanners, repo-upload scanners, code and dependency platforms, built-in builder scans, and Percival.">
+<meta property="og:image" content="https://percivalhq.dev/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vibe Coding Security Scanners Compared: Percival vs Alternatives">
+<meta name="twitter:description" content="How the main kinds of security scanner for AI-built apps compare: URL scanners, repo-upload scanners, code and dependency platforms, built-in builder scans, and Percival.">
+<meta name="twitter:image" content="https://percivalhq.dev/og.png?v=2">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://percivalhq.dev/#org", "name": "Percival", "url": "https://percivalhq.dev/", "logo": "https://percivalhq.dev/favicon.svg", "sameAs": ["https://pypi.org/project/percivalhq/", "https://github.com/RijinRaju/percival-scan"]}, {"@type": "TechArticle", "headline": "Security scanners for AI-built apps, compared", "description": "How the main kinds of security scanner for AI-built apps compare: URL scanners, repo-upload scanners, code and dependency platforms, built-in builder scans, and Percival.", "url": "https://percivalhq.dev/alternatives/", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@id": "https://percivalhq.dev/#org"}, "publisher": {"@id": "https://percivalhq.dev/#org"}, "about": {"@type": "SoftwareApplication", "name": "Percival", "url": "https://percivalhq.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://percivalhq.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://percivalhq.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "Security scanners for AI-built apps, compared", "item": "https://percivalhq.dev/alternatives/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Percival a Snyk alternative?", "acceptedAnswer": {"@type": "Answer", "text": "For solo builders checking an AI-built app before launch, yes. Percival covers leaked keys, dependency CVEs and risky code, and adds attack-based checks like cross-user data access. Teams that need dashboards and policy enforcement across many repos may still want a platform like Snyk."}}]}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/page.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f9bb66a2-b641-4eef-b996-7d9be3f3c8c2"></script>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="/" aria-label="Percival home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" fill="#fff" d="M17 11H47V37H27V53H17ZM27 20V28H37V20Z"/><rect x="27" y="20" width="10" height="8" fill="#ff7a1a"/></svg>Percival</a>
+<div class="links"><a href="/guides/">Guides</a><a href="/faq/">FAQ</a><a class="btn" href="/#install" data-umami-event="subpage-nav-start">Start free</a></div>
+</div></nav>
+<main>
+<div class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Security scanners for AI-built apps, compared</div>
+<h1>Security scanners for AI-built apps, compared</h1>
+<p class="meta">Updated 20 December 2026</p>
+<p class="lede">Security scanners for vibe-coded apps fall into four groups: URL scanners that check a deployed site from outside, web tools that scan your GitHub repo, code and dependency platforms such as Snyk, Semgrep and Aikido, and scans built into app builders like Lovable. Percival is different in one way: it runs on your machine, starts your app with fake keys, proves issues with real requests, and hands fixes to your coding agent over MCP.</p>
+
+<h2>At a glance</h2>
+<table>
+<thead><tr><th></th><th>URL scanners</th><th>Repo-upload scanners</th><th>SAST and dependency platforms</th><th>Percival</th></tr></thead>
+<tbody>
+<tr><td>Where it runs</td><td>Their servers, against your live site</td><td>Their servers, with access to your repo</td><td>Their cloud or your CI</td><td>Your laptop</td></tr>
+<tr><td>Your code leaves your machine</td><td>No (but needs a public URL)</td><td>Yes</td><td>Usually</td><td>No</td></tr>
+<tr><td>Reads your code</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Attacks the running app</td><td>From outside, limited</td><td>Usually not</td><td>Usually not</td><td>Yes, with real requests</td></tr>
+<tr><td>Tests users reading each other's data</td><td>No</td><td>Pattern-based at best</td><td>Pattern-based at best</td><td>Yes, with two test users</td></tr>
+<tr><td>Fixes</td><td>Advice</td><td>Advice or AI suggestions</td><td>Advice or auto-PRs</td><td>Your own agent fixes over MCP, then Percival re-tests</td></tr>
+<tr><td>Price</td><td>Varies</td><td>Varies</td><td>Free tiers, paid teams</td><td>Free</td></tr>
+</tbody>
+</table>
+<p class="meta">General descriptions of each category as of December 2026. Individual products vary; check their sites for details.</p>
+
+<h2>URL scanners</h2>
+<p>You paste your deployed URL and get a report on headers, TLS and exposed files. They're quick and need no setup, but they can't see your code, can't log in as two users, and only test what's public. Useful as a final outside check.</p>
+
+<h2>Repo scanners</h2>
+<p>Web tools that connect to GitHub and scan your source. They're good at finding keys and risky patterns. The trade-off is that your code is uploaded, and without running the app they can't prove an issue is real.</p>
+
+<h2>Code and dependency platforms (Snyk, Semgrep, Aikido and others)</h2>
+<p>Mature tools for teams, strong on dependency CVEs and code patterns, often wired into CI. They're built for developers who already know security, and they mostly read code rather than attack the running app.</p>
+
+<h2>Builder scans (Lovable and others)</h2>
+<p>Built into the app builder and worth running. They cover that platform's setup, such as database rules, and work only inside it.</p>
+
+<h2>When Percival fits</h2>
+<ul>
+<li>You build with Claude Code, Cursor, Windsurf or Lovable and want a check before you deploy.</li>
+<li>You don't want to upload your code or your keys anywhere.</li>
+<li>You want proof, not a list of maybes, and you want your agent to do the fixing.</li>
+</ul>
+<p>Percival works well alongside the others. For example, run Percival before you deploy and a URL scanner after.</p>
+<div class="try">
+<h2>Check your app in one command</h2>
+<p>Percival is a free security scanner that runs on your laptop. It reads your code, starts a private copy of your app with fake keys, attacks it, and hands each proven issue to your coding agent to fix.</p>
+<pre><code>uvx percivalhq scan</code></pre>
+<p>Or connect it to Claude Code: <code>claude mcp add percival -- uvx percivalhq mcp</code>, then ask “Run a security check on this app.”</p>
+<p><a class="btn" href="/#install" data-umami-event="guide-start-alternatives">Start free</a></p>
+</div><h2>Questions</h2>
+<details><summary>Is Percival a Snyk alternative?</summary><p>For solo builders checking an AI-built app before launch, yes. Percival covers leaked keys, dependency CVEs and risky code, and adds attack-based checks like cross-user data access. Teams that need dashboards and policy enforcement across many repos may still want a platform like Snyk.</p></details>
+<h2>Related guides</h2><div class="cards"><a href="/vibe-coding-security-checklist/"><b>Vibe coding security checklist</b><span>12 checks to run on an AI-built app before it goes live.</span></a><a href="/supabase-service-role-key-exposed/"><b>Supabase service role key exposed in the frontend</b><span>Find secret keys shipped to the browser, and rotate them.</span></a><a href="/lovable-app-security/"><b>Is my Lovable app secure? How to check a Lovable, Bolt or v0 app</b><span>Check an app from Lovable, Bolt, v0 or Replit before launch.</span></a><a href="/security-mcp-server/"><b>A security MCP server for Claude Code, Cursor and Windsurf</b><span>Let your coding agent scan, fix and re-test security issues.</span></a></div>
+</main>
+<footer><div class="wrap">
+<span>© Percival · Free security scanner for AI-built apps</span>
+<span><a href="/">Home</a> · <a href="/guides/">Guides</a> · <a href="/vibe-coding-security-checklist/">Checklist</a> · <a href="/alternatives/">Compare</a> · <a href="/faq/">FAQ</a> · <a href="https://pypi.org/project/percivalhq/" rel="noopener">PyPI</a> · <a href="/#report">Report an issue</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Check if Users Can See Other Users&#x27; Data (IDOR)</title>
+<meta name="description" content="How to test a Next.js, Express, FastAPI or Supabase app for IDOR, where one user can read another user&#x27;s data by changing an id. Manual steps and a free automated check.">
+<link rel="canonical" href="https://percivalhq.dev/idor-check/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Percival">
+<meta property="og:url" content="https://percivalhq.dev/idor-check/">
+<meta property="og:title" content="How to Check if Users Can See Other Users&#x27; Data (IDOR)">
+<meta property="og:description" content="How to test a Next.js, Express, FastAPI or Supabase app for IDOR, where one user can read another user&#x27;s data by changing an id. Manual steps and a free automated check.">
+<meta property="og:image" content="https://percivalhq.dev/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Check if Users Can See Other Users&#x27; Data (IDOR)">
+<meta name="twitter:description" content="How to test a Next.js, Express, FastAPI or Supabase app for IDOR, where one user can read another user&#x27;s data by changing an id. Manual steps and a free automated check.">
+<meta name="twitter:image" content="https://percivalhq.dev/og.png?v=2">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://percivalhq.dev/#org", "name": "Percival", "url": "https://percivalhq.dev/", "logo": "https://percivalhq.dev/favicon.svg", "sameAs": ["https://pypi.org/project/percivalhq/", "https://github.com/RijinRaju/percival-scan"]}, {"@type": "TechArticle", "headline": "How to check if users can see other users' data (IDOR)", "description": "How to test a Next.js, Express, FastAPI or Supabase app for IDOR, where one user can read another user's data by changing an id. Manual steps and a free automated check.", "url": "https://percivalhq.dev/idor-check/", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@id": "https://percivalhq.dev/#org"}, "publisher": {"@id": "https://percivalhq.dev/#org"}, "about": {"@type": "SoftwareApplication", "name": "Percival", "url": "https://percivalhq.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://percivalhq.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://percivalhq.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to check if users can see other users' data (IDOR)", "item": "https://percivalhq.dev/idor-check/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does IDOR stand for?", "acceptedAnswer": {"@type": "Answer", "text": "Insecure direct object reference: the app trusts an id in the request and returns the object without checking the requester is allowed to see it. OWASP groups it under Broken Access Control, the top web app risk."}}, {"@type": "Question", "name": "Can a static code scanner find IDOR?", "acceptedAnswer": {"@type": "Answer", "text": "Rarely, because the code looks correct. It takes two real users and real requests to prove one can read the other's data."}}]}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/page.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f9bb66a2-b641-4eef-b996-7d9be3f3c8c2"></script>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="/" aria-label="Percival home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" fill="#fff" d="M17 11H47V37H27V53H17ZM27 20V28H37V20Z"/><rect x="27" y="20" width="10" height="8" fill="#ff7a1a"/></svg>Percival</a>
+<div class="links"><a href="/guides/">Guides</a><a href="/faq/">FAQ</a><a class="btn" href="/#install" data-umami-event="subpage-nav-start">Start free</a></div>
+</div></nav>
+<main>
+<div class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / How to check if users can see other users&#x27; data (IDOR)</div>
+<h1>How to check if users can see other users&#x27; data (IDOR)</h1>
+<p class="meta">Updated 20 December 2026</p>
+<p class="lede">To test for IDOR (insecure direct object reference), log in as two test users, take a URL for a record user A owns, and request it as user B and with no login. If either request returns the record, any user can read any record by changing the id. The fix is to check ownership on the server for every request, not just hide the link in the UI.</p>
+
+<h2>Why AI-built apps get this wrong</h2>
+<p>A route like <code>/api/invoices/[id]</code> usually does exactly what it was asked: look up the invoice with that id and return it. What it often doesn't do is check that the invoice belongs to the person asking. The UI only ever shows your own invoices, so in testing everything looks fine.</p>
+
+<h2>Manual test</h2>
+<ol>
+<li>Create two test accounts, Alice and Bob, on a local or staging database.</li>
+<li>As Alice, create a record and note its API URL, for example <code>/api/notes/1</code>.</li>
+<li>Copy Bob's session cookie or bearer token from the browser dev tools.</li>
+<li>Request Alice's URL with Bob's cookie: <code>curl -H "Cookie: sb-access-token=BOB" http://127.0.0.1:3000/api/notes/1</code></li>
+<li>Request it again with no cookie at all.</li>
+<li>Repeat for every route that takes an id. Anything other than 401, 403 or 404 is a leak.</li>
+</ol>
+
+<h2>Automated test with Percival</h2>
+<p>Run <code>uvx percivalhq init</code> and add the two test users to <code>percival.toml</code>:</p>
+<pre><code>[[users]]
+name = "alice"
+cookie = "sb-access-token=..."   # or: bearer = "eyJ..."
+owns = ["/api/notes/1"]
+
+[[users]]
+name = "bob"
+cookie = "sb-access-token=..."
+owns = ["/api/notes/2"]</code></pre>
+<p>Then run <code>uvx percivalhq scan</code>. Percival requests each object as the other user and with no login, and reports any that leak, with the exact request as proof. Use test accounts only, never production ones.</p>
+
+<h2>How to fix it</h2>
+<ul>
+<li>In every handler, filter by the current user: <code>where id = :id and user_id = :currentUser</code>.</li>
+<li>With Supabase, enable Row Level Security and add a policy such as <code>auth.uid() = user_id</code>.</li>
+<li>Return 404 rather than 403 for records the user doesn't own, so ids can't be probed.</li>
+<li>Re-run the test after the fix. With Percival connected to your agent, <code>retest</code> does this for you.</li>
+</ul>
+<div class="try">
+<h2>Check your app in one command</h2>
+<p>Percival is a free security scanner that runs on your laptop. It reads your code, starts a private copy of your app with fake keys, attacks it, and hands each proven issue to your coding agent to fix.</p>
+<pre><code>uvx percivalhq scan</code></pre>
+<p>Or connect it to Claude Code: <code>claude mcp add percival -- uvx percivalhq mcp</code>, then ask “Run a security check on this app.”</p>
+<p><a class="btn" href="/#install" data-umami-event="guide-start-idor-check">Start free</a></p>
+</div><h2>Questions</h2>
+<details><summary>What does IDOR stand for?</summary><p>Insecure direct object reference: the app trusts an id in the request and returns the object without checking the requester is allowed to see it. OWASP groups it under Broken Access Control, the top web app risk.</p></details>
+<details><summary>Can a static code scanner find IDOR?</summary><p>Rarely, because the code looks correct. It takes two real users and real requests to prove one can read the other&#x27;s data.</p></details>
+<h2>Related guides</h2><div class="cards"><a href="/vibe-coding-security-checklist/"><b>Vibe coding security checklist</b><span>12 checks to run on an AI-built app before it goes live.</span></a><a href="/supabase-service-role-key-exposed/"><b>Supabase service role key exposed in the frontend</b><span>Find secret keys shipped to the browser, and rotate them.</span></a><a href="/lovable-app-security/"><b>Is my Lovable app secure? How to check a Lovable, Bolt or v0 app</b><span>Check an app from Lovable, Bolt, v0 or Replit before launch.</span></a><a href="/security-mcp-server/"><b>A security MCP server for Claude Code, Cursor and Windsurf</b><span>Let your coding agent scan, fix and re-test security issues.</span></a></div>
+</main>
+<footer><div class="wrap">
+<span>© Percival · Free security scanner for AI-built apps</span>
+<span><a href="/">Home</a> · <a href="/guides/">Guides</a> · <a href="/vibe-coding-security-checklist/">Checklist</a> · <a href="/alternatives/">Compare</a> · <a href="/faq/">FAQ</a> · <a href="https://pypi.org/project/percivalhq/" rel="noopener">PyPI</a> · <a href="/#report">Report an issue</a></span>
+</div></footer>
+</body>
+</html>

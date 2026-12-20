@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is My Lovable App Secure? A Security Check for Lovable, Bolt and v0</title>
+<meta name="description" content="How to check a Lovable, Bolt, v0 or Replit app for leaked keys, open Supabase tables and users reading each other&#x27;s data, after you export the code. Free and local.">
+<link rel="canonical" href="https://percivalhq.dev/lovable-app-security/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Percival">
+<meta property="og:url" content="https://percivalhq.dev/lovable-app-security/">
+<meta property="og:title" content="Is My Lovable App Secure? A Security Check for Lovable, Bolt and v0">
+<meta property="og:description" content="How to check a Lovable, Bolt, v0 or Replit app for leaked keys, open Supabase tables and users reading each other&#x27;s data, after you export the code. Free and local.">
+<meta property="og:image" content="https://percivalhq.dev/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is My Lovable App Secure? A Security Check for Lovable, Bolt and v0">
+<meta name="twitter:description" content="How to check a Lovable, Bolt, v0 or Replit app for leaked keys, open Supabase tables and users reading each other&#x27;s data, after you export the code. Free and local.">
+<meta name="twitter:image" content="https://percivalhq.dev/og.png?v=2">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://percivalhq.dev/#org", "name": "Percival", "url": "https://percivalhq.dev/", "logo": "https://percivalhq.dev/favicon.svg", "sameAs": ["https://pypi.org/project/percivalhq/", "https://github.com/RijinRaju/percival-scan"]}, {"@type": "TechArticle", "headline": "Is my Lovable app secure? How to check a Lovable, Bolt or v0 app", "description": "How to check a Lovable, Bolt, v0 or Replit app for leaked keys, open Supabase tables and users reading each other's data, after you export the code. Free and local.", "url": "https://percivalhq.dev/lovable-app-security/", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@id": "https://percivalhq.dev/#org"}, "publisher": {"@id": "https://percivalhq.dev/#org"}, "about": {"@type": "SoftwareApplication", "name": "Percival", "url": "https://percivalhq.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://percivalhq.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://percivalhq.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "Is my Lovable app secure? How to check a Lovable, Bolt or v0 app", "item": "https://percivalhq.dev/lovable-app-security/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Percival work with Bolt, v0 and Replit apps?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, once you have the code locally. Percival supports Next.js, React, Express and FastAPI apps, including Supabase and Stripe."}}, {"@type": "Question", "name": "Do I need to know security to use it?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each finding is explained in plain English, and your coding agent can write the fix."}}]}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/page.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f9bb66a2-b641-4eef-b996-7d9be3f3c8c2"></script>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="/" aria-label="Percival home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" fill="#fff" d="M17 11H47V37H27V53H17ZM27 20V28H37V20Z"/><rect x="27" y="20" width="10" height="8" fill="#ff7a1a"/></svg>Percival</a>
+<div class="links"><a href="/guides/">Guides</a><a href="/faq/">FAQ</a><a class="btn" href="/#install" data-umami-event="subpage-nav-start">Start free</a></div>
+</div></nav>
+<main>
+<div class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Is my Lovable app secure? How to check a Lovable, Bolt or v0 app</div>
+<h1>Is my Lovable app secure? How to check a Lovable, Bolt or v0 app</h1>
+<p class="meta">Updated 20 December 2026</p>
+<p class="lede">Lovable, Bolt, v0 and Replit apps most often fail on the same three things: Supabase tables without Row Level Security, secret keys in frontend code, and API calls that return other users&#x27; data. Lovable&#x27;s built-in scan checks some of this inside Lovable. To test the app as an attacker would, sync it to GitHub, clone it, and run a local scanner against the running app.</p>
+
+<h2>The common problems</h2>
+<ul>
+<li><b>Open tables.</b> The browser talks to Supabase directly with the anon key. Without Row Level Security, anyone with that key can read the whole table.</li>
+<li><b>Admin keys in the frontend.</b> The service role key, or a Stripe or OpenAI secret, added to client code to make an error go away. See <a href="/supabase-service-role-key-exposed/">how to check and fix exposed keys</a>.</li>
+<li><b>Cross-user data access.</b> One user changes an id in a URL or request and sees someone else's data. See <a href="/idor-check/">the IDOR check</a>.</li>
+<li><b>Invented packages.</b> Dependencies that never existed, or that a stranger has since published. See <a href="/ai-hallucinated-packages/">AI-hallucinated packages</a>.</li>
+</ul>
+
+<h2>How to scan a Lovable app with Percival</h2>
+<ol>
+<li>Connect your Lovable project to GitHub (Lovable has a built-in GitHub sync) and clone the repo.</li>
+<li>Install dependencies with <code>npm install</code>.</li>
+<li>From the project folder, run <code>uvx percivalhq scan</code>.</li>
+</ol>
+<p>Static results (leaked keys, risky code, fake packages, CVEs) appear in a few seconds. Then Percival starts the app on <code>127.0.0.1</code> with fake keys and attacks it. To test cross-user access, run <code>uvx percivalhq init</code> and add two test users. Use a test or staging Supabase project, never production.</p>
+<p>You can also scan the deployed preview: <code>uvx percivalhq scan --url https://your-preview-url</code>. Only scan apps you own.</p>
+
+<h2>Fixing what it finds</h2>
+<p>Paste the findings into Lovable's chat, or open the cloned repo in Claude Code or Cursor with Percival connected over MCP, and ask the agent to fix and re-check each one. Percival's <code>retest</code> tool sends the same attack again so you know the hole is closed, not just hidden.</p>
+
+<h2>Is Lovable's built-in security scan enough?</h2>
+<p>It's a good first step and you should use it. It works only inside Lovable. A separate scan that sends real requests to your running app catches problems in your API logic, such as one user reading another's records through your own endpoint, that a configuration check can't see.</p>
+<div class="try">
+<h2>Check your app in one command</h2>
+<p>Percival is a free security scanner that runs on your laptop. It reads your code, starts a private copy of your app with fake keys, attacks it, and hands each proven issue to your coding agent to fix.</p>
+<pre><code>uvx percivalhq scan</code></pre>
+<p>Or connect it to Claude Code: <code>claude mcp add percival -- uvx percivalhq mcp</code>, then ask “Run a security check on this app.”</p>
+<p><a class="btn" href="/#install" data-umami-event="guide-start-lovable-app-security">Start free</a></p>
+</div><h2>Questions</h2>
+<details><summary>Does Percival work with Bolt, v0 and Replit apps?</summary><p>Yes, once you have the code locally. Percival supports Next.js, React, Express and FastAPI apps, including Supabase and Stripe.</p></details>
+<details><summary>Do I need to know security to use it?</summary><p>No. Each finding is explained in plain English, and your coding agent can write the fix.</p></details>
+<h2>Related guides</h2><div class="cards"><a href="/vibe-coding-security-checklist/"><b>Vibe coding security checklist</b><span>12 checks to run on an AI-built app before it goes live.</span></a><a href="/supabase-service-role-key-exposed/"><b>Supabase service role key exposed in the frontend</b><span>Find secret keys shipped to the browser, and rotate them.</span></a><a href="/security-mcp-server/"><b>A security MCP server for Claude Code, Cursor and Windsurf</b><span>Let your coding agent scan, fix and re-test security issues.</span></a><a href="/idor-check/"><b>How to check if users can see other users&#x27; data (IDOR)</b><span>Test whether one user can read another user&#x27;s records.</span></a></div>
+</main>
+<footer><div class="wrap">
+<span>© Percival · Free security scanner for AI-built apps</span>
+<span><a href="/">Home</a> · <a href="/guides/">Guides</a> · <a href="/vibe-coding-security-checklist/">Checklist</a> · <a href="/alternatives/">Compare</a> · <a href="/faq/">FAQ</a> · <a href="https://pypi.org/project/percivalhq/" rel="noopener">PyPI</a> · <a href="/#report">Report an issue</a></span>
+</div></footer>
+</body>
+</html>
