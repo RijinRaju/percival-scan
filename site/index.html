@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Percival: Security Scanner for AI-Built Apps</title>
+<title>Percival: Free Security Scanner for Vibe-Coded and AI-Built Apps</title>
 <meta name="claude:search" content="Minimal landing page for Percival, a local security scanner for AI-built apps. A black page with white type and a warm yellow-to-orange gradient, a short scan result card, three steps, install steps, what it finds, a privacy note, a "free" section with an optional email signup, and FAQ. Clean developer tool homepage.">
-<meta name="description" content="Find security holes in apps built with Cursor, Claude Code and Lovable before you deploy. Percival runs on your laptop, proves each bug with a real attack, and your coding agent fixes it.">
+<meta name="description" content="Free security scanner for apps built with Cursor, Claude Code and Lovable. Runs locally, proves each bug with a real attack, and your coding agent fixes it.">
 <link rel="canonical" href="https://percivalhq.dev/">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Percival">
@@ -23,9 +24,7 @@
 <meta name="twitter:image" content="https://percivalhq.dev/og.png?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareApplication","name":"Percival","url":"https://percivalhq.dev/","applicationCategory":"SecurityApplication","operatingSystem":"macOS, Linux, Windows",
-"description":"Local security scanner for apps built with AI coding tools. Finds leaked keys, cross-user data access, unprotected routes, injection, fake packages and vulnerable dependencies, proves them with real requests, and hands fixes to your coding agent over MCP.",
-"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"}]},
+{"@type": "Organization", "@id": "https://percivalhq.dev/#org", "name": "Percival", "url": "https://percivalhq.dev/", "logo": "https://percivalhq.dev/favicon.svg", "sameAs": ["https://pypi.org/project/percivalhq/", "https://github.com/RijinRaju/percival-scan"]}, {"@type": "WebSite", "@id": "https://percivalhq.dev/#site", "name": "Percival", "url": "https://percivalhq.dev/", "publisher": {"@id": "https://percivalhq.dev/#org"}}, {"@type": "SoftwareApplication", "name": "Percival", "alternateName": "percivalhq", "url": "https://percivalhq.dev/", "applicationCategory": "SecurityApplication", "applicationSubCategory": "Application security scanner", "operatingSystem": "macOS, Linux, Windows", "softwareVersion": "0.3.0", "downloadUrl": "https://pypi.org/project/percivalhq/", "installUrl": "https://percivalhq.dev/#install", "isAccessibleForFree": true, "publisher": {"@id": "https://percivalhq.dev/#org"}, "description": "Free local security scanner for apps built with AI coding tools such as Claude Code, Cursor, Windsurf and Lovable. Finds leaked keys, cross-user data access, unprotected routes, injection, fake packages and vulnerable dependencies, proves them with real requests, and hands fixes to your coding agent over MCP.", "keywords": "vibe coding security, AI code security scanner, security MCP server, Supabase key leak, IDOR check, Claude Code, Cursor, Lovable", "featureList": ["Leaked API key detection (Supabase service_role, Stripe, OpenAI, Anthropic, AWS, GitHub)", "Cross-user data access (IDOR) testing with two test users", "Unauthenticated API route detection", "SQL and NoSQL injection, XSS, SSRF and open redirect probes", "AI-hallucinated and typosquatted package detection", "Dependency CVE checks from lockfiles", "Session, JWT, CORS and security header checks", "MCP server with scan, list_findings and retest tools", "Runs locally; code and keys never leave the machine"], "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Do I need to know about security?","acceptedAnswer":{"@type":"Answer","text":"No. Percival explains each issue in plain English, and your coding agent writes the fix. You review and approve."}},
 {"@type":"Question","name":"Does my code get uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Percival runs entirely on your laptop. It never uploads your code or your .env file."}},
@@ -186,6 +185,7 @@ footer a:hover{color:var(--ink)}
       <a href="#how">How it works</a>
       <a href="#pricing">Free</a>
       <a href="#faq">FAQ</a>
+      <a href="/guides/">Guides</a>
       <a class="btn pri" href="#install" data-umami-event="nav-start-free">Start free</a>
     </div>
   </div>
@@ -312,6 +312,7 @@ footer a:hover{color:var(--ink)}
       <details><summary>What do I need installed?</summary><p>Only uv (a one-line install). If Docker is running, Percival tests your app in a container. Without it, Percival starts your app on 127.0.0.1 with fake keys, so your dependencies need to be installed. Percival supports Next.js, React, Express and FastAPI apps, including Supabase and Stripe.</p></details>
       <details><summary>How do I report a bug or ask for a feature?</summary><p>Use the <a href="#report" data-report>Report an issue</a> form. Reports are posted publicly on our GitHub, so please don't include keys, passwords or private code.</p></details>
     </div>
+    <p class="fine">More answers in the <a href="/faq/">full FAQ</a> and our <a href="/guides/">security guides</a>.</p>
   </div>
 </section>
 
@@ -329,7 +330,7 @@ footer a:hover{color:var(--ink)}
 <footer>
   <div class="wrap">
     <span>© Percival</span>
-    <span><a href="#privacy">Privacy</a> · <a href="#updates">Updates</a> · <a href="#report" data-report data-umami-event="footer-report">Report an issue</a></span>
+    <span><a href="/guides/">Guides</a> · <a href="/vibe-coding-security-checklist/">Security checklist</a> · <a href="/security-mcp-server/">MCP server</a> · <a href="/alternatives/">Compare</a> · <a href="/faq/">FAQ</a> · <a href="#privacy">Privacy</a> · <a href="#updates">Updates</a> · <a href="#report" data-report data-umami-event="footer-report">Report an issue</a></span>
   </div>
 </footer>
 

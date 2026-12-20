@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percival FAQ: Free Local Security Scanner for AI-Built Apps</title>
+<meta name="description" content="Answers about Percival: what it checks, how to run it, frameworks, privacy, Docker, CI, MCP and pricing (free).">
+<link rel="canonical" href="https://percivalhq.dev/faq/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Percival">
+<meta property="og:url" content="https://percivalhq.dev/faq/">
+<meta property="og:title" content="Percival FAQ: Free Local Security Scanner for AI-Built Apps">
+<meta property="og:description" content="Answers about Percival: what it checks, how to run it, frameworks, privacy, Docker, CI, MCP and pricing (free).">
+<meta property="og:image" content="https://percivalhq.dev/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Percival FAQ: Free Local Security Scanner for AI-Built Apps">
+<meta name="twitter:description" content="Answers about Percival: what it checks, how to run it, frameworks, privacy, Docker, CI, MCP and pricing (free).">
+<meta name="twitter:image" content="https://percivalhq.dev/og.png?v=2">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://percivalhq.dev/#org", "name": "Percival", "url": "https://percivalhq.dev/", "logo": "https://percivalhq.dev/favicon.svg", "sameAs": ["https://pypi.org/project/percivalhq/", "https://github.com/RijinRaju/percival-scan"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://percivalhq.dev/"}, {"@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://percivalhq.dev/faq/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Percival?", "acceptedAnswer": {"@type": "Answer", "text": "Percival is a free security scanner for apps built with AI coding tools such as Claude Code, Cursor, Windsurf, Lovable, Bolt and v0. It runs on your laptop, finds security holes, proves each one with a real request against a private copy of your app, and lets your coding agent fix it over MCP."}}, {"@type": "Question", "name": "How do I run it?", "acceptedAnswer": {"@type": "Answer", "text": "Install uv, then run uvx percivalhq scan in your project folder. To use it from Claude Code, run claude mcp add percival -- uvx percivalhq mcp and ask for a security check."}}, {"@type": "Question", "name": "Do I need to know about security?", "acceptedAnswer": {"@type": "Answer", "text": "No. Percival explains each issue in plain English, and your coding agent writes the fix. You review and approve."}}, {"@type": "Question", "name": "Does my code get uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Percival runs entirely on your laptop. It never uploads your code or your .env file."}}, {"@type": "Question", "name": "Do I need an OpenAI or Claude API key?", "acceptedAnswer": {"@type": "Answer", "text": "No. Percival finds issues without AI. The fixes happen in the coding agent you already use, so there's no extra cost."}}, {"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every check, unlimited scans and retests, no account and no card. Later we plan paid team features that need a server, such as PR checks in CI and scan history. The scanner on your machine stays free."}}, {"@type": "Question", "name": "Which frameworks does it support?", "acceptedAnswer": {"@type": "Answer", "text": "Next.js, React, Express and FastAPI apps, including apps that use Supabase and Stripe. It reads JavaScript and Python dependencies from package.json, npm, pnpm and yarn lockfiles, requirements files, poetry.lock, uv.lock and Pipfile.lock."}}, {"@type": "Question", "name": "What does it check?", "acceptedAnswer": {"@type": "Answer", "text": "Leaked API keys, users reading each other's data (IDOR), API routes with no login, SQL and NoSQL injection, XSS, SSRF, open redirects, invented and typosquatted packages, dependency CVEs, error pages that leak, weak sessions and JWTs, CORS and security headers."}}, {"@type": "Question", "name": "Can a scan change or delete my data?", "acceptedAnswer": {"@type": "Answer", "text": "The attack checks only send GET, HEAD and OPTIONS requests and never send destructive queries. Still, point it at a local or staging database, not production."}}, {"@type": "Question", "name": "Do I need Docker?", "acceptedAnswer": {"@type": "Answer", "text": "No. If Docker is running, Percival tests your app in a container. Without it, Percival starts your app on 127.0.0.1 with fake keys, so your dependencies need to be installed."}}, {"@type": "Question", "name": "Can I use it in CI or a deploy script?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. uvx percivalhq scan --static-only --fail-on high exits with code 1 when it finds anything rated high or critical."}}, {"@type": "Question", "name": "Does Percival collect anything?", "acceptedAnswer": {"@type": "Answer", "text": "Anonymous usage counts after each scan: a random install id, versions, whether it ran in CI, and the number of findings. Never your code, file names, paths, URLs or secrets. Turn it off with percivalhq telemetry off or DO_NOT_TRACK=1."}}]}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/page.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f9bb66a2-b641-4eef-b996-7d9be3f3c8c2"></script>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="/" aria-label="Percival home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" fill="#fff" d="M17 11H47V37H27V53H17ZM27 20V28H37V20Z"/><rect x="27" y="20" width="10" height="8" fill="#ff7a1a"/></svg>Percival</a>
+<div class="links"><a href="/guides/">Guides</a><a href="/faq/">FAQ</a><a class="btn" href="/#install" data-umami-event="subpage-nav-start">Start free</a></div>
+</div></nav>
+<main>
+<div class="crumbs"><a href="/">Home</a> / FAQ</div>
+<h1>Frequently asked questions</h1>
+<details open><summary>What is Percival?</summary><p>Percival is a free security scanner for apps built with AI coding tools such as Claude Code, Cursor, Windsurf, Lovable, Bolt and v0. It runs on your laptop, finds security holes, proves each one with a real request against a private copy of your app, and lets your coding agent fix it over MCP.</p></details>
+<details open><summary>How do I run it?</summary><p>Install uv, then run uvx percivalhq scan in your project folder. To use it from Claude Code, run claude mcp add percival -- uvx percivalhq mcp and ask for a security check.</p></details>
+<details open><summary>Do I need to know about security?</summary><p>No. Percival explains each issue in plain English, and your coding agent writes the fix. You review and approve.</p></details>
+<details open><summary>Does my code get uploaded anywhere?</summary><p>No. Percival runs entirely on your laptop. It never uploads your code or your .env file.</p></details>
+<details open><summary>Do I need an OpenAI or Claude API key?</summary><p>No. Percival finds issues without AI. The fixes happen in the coding agent you already use, so there&#x27;s no extra cost.</p></details>
+<details open><summary>Is it really free?</summary><p>Yes. Every check, unlimited scans and retests, no account and no card. Later we plan paid team features that need a server, such as PR checks in CI and scan history. The scanner on your machine stays free.</p></details>
+<details open><summary>Which frameworks does it support?</summary><p>Next.js, React, Express and FastAPI apps, including apps that use Supabase and Stripe. It reads JavaScript and Python dependencies from package.json, npm, pnpm and yarn lockfiles, requirements files, poetry.lock, uv.lock and Pipfile.lock.</p></details>
+<details open><summary>What does it check?</summary><p>Leaked API keys, users reading each other&#x27;s data (IDOR), API routes with no login, SQL and NoSQL injection, XSS, SSRF, open redirects, invented and typosquatted packages, dependency CVEs, error pages that leak, weak sessions and JWTs, CORS and security headers.</p></details>
+<details open><summary>Can a scan change or delete my data?</summary><p>The attack checks only send GET, HEAD and OPTIONS requests and never send destructive queries. Still, point it at a local or staging database, not production.</p></details>
+<details open><summary>Do I need Docker?</summary><p>No. If Docker is running, Percival tests your app in a container. Without it, Percival starts your app on 127.0.0.1 with fake keys, so your dependencies need to be installed.</p></details>
+<details open><summary>Can I use it in CI or a deploy script?</summary><p>Yes. uvx percivalhq scan --static-only --fail-on high exits with code 1 when it finds anything rated high or critical.</p></details>
+<details open><summary>Does Percival collect anything?</summary><p>Anonymous usage counts after each scan: a random install id, versions, whether it ran in CI, and the number of findings. Never your code, file names, paths, URLs or secrets. Turn it off with percivalhq telemetry off or DO_NOT_TRACK=1.</p></details><div class="try">
+<h2>Check your app in one command</h2>
+<p>Percival is a free security scanner that runs on your laptop. It reads your code, starts a private copy of your app with fake keys, attacks it, and hands each proven issue to your coding agent to fix.</p>
+<pre><code>uvx percivalhq scan</code></pre>
+<p>Or connect it to Claude Code: <code>claude mcp add percival -- uvx percivalhq mcp</code>, then ask “Run a security check on this app.”</p>
+<p><a class="btn" href="/#install" data-umami-event="guide-start-faq">Start free</a></p>
+</div></main>
+<footer><div class="wrap">
+<span>© Percival · Free security scanner for AI-built apps</span>
+<span><a href="/">Home</a> · <a href="/guides/">Guides</a> · <a href="/vibe-coding-security-checklist/">Checklist</a> · <a href="/alternatives/">Compare</a> · <a href="/faq/">FAQ</a> · <a href="https://pypi.org/project/percivalhq/" rel="noopener">PyPI</a> · <a href="/#report">Report an issue</a></span>
+</div></footer>
+</body>
+</html>

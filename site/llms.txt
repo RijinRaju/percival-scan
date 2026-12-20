@@ -1,0 +1,26 @@
+# Percival
+
+> Percival is a free, local security scanner for apps built with AI coding tools (Claude Code, Cursor, Windsurf, Lovable, Bolt, v0, Replit). It finds security holes, proves each one with a real request against a private copy of the app started with fake keys, and gives the findings to the user's coding agent over MCP so the agent can fix them and re-test. Code and keys never leave the machine. No account, no API key.
+
+Install and run (needs uv): `uvx percivalhq scan` in the project folder.
+Add to Claude Code: `claude mcp add percival -- uvx percivalhq mcp`, then ask "Run a Percival scan and fix what it finds."
+MCP tools: `scan`, `list_findings`, `retest`.
+Supports Next.js, React, Express and FastAPI, including Supabase and Stripe.
+Checks: leaked API keys (Supabase service_role, Stripe, OpenAI, Anthropic, AWS, GitHub), cross-user data access (IDOR), unauthenticated API routes, SQL and NoSQL injection, XSS, SSRF, open redirects, AI-hallucinated and typosquatted packages, dependency CVEs, error leaks, weak sessions and JWTs, CORS, security headers.
+CI gate: `uvx percivalhq scan --static-only --fail-on high` exits 1 on high or critical findings.
+
+## Docs
+
+- [Home](https://percivalhq.dev/): what Percival does and how to install it
+- [FAQ](https://percivalhq.dev/faq/): privacy, frameworks, Docker, CI, pricing
+- [Package on PyPI](https://pypi.org/project/percivalhq/): full README with every check and command
+
+## Guides
+
+- [Vibe coding security checklist](https://percivalhq.dev/vibe-coding-security-checklist/): 12 checks to run on an AI-built app before it goes live.
+- [Supabase service role key exposed in the frontend](https://percivalhq.dev/supabase-service-role-key-exposed/): Find secret keys shipped to the browser, and rotate them.
+- [Is my Lovable app secure? How to check a Lovable, Bolt or v0 app](https://percivalhq.dev/lovable-app-security/): Check an app from Lovable, Bolt, v0 or Replit before launch.
+- [A security MCP server for Claude Code, Cursor and Windsurf](https://percivalhq.dev/security-mcp-server/): Let your coding agent scan, fix and re-test security issues.
+- [How to check if users can see other users' data (IDOR)](https://percivalhq.dev/idor-check/): Test whether one user can read another user's records.
+- [AI-hallucinated packages and slopsquatting](https://percivalhq.dev/ai-hallucinated-packages/): Catch invented, typosquatted and brand-new packages.
+- [Security scanners for AI-built apps, compared](https://percivalhq.dev/alternatives/): URL scanners, repo scanners, SAST platforms and Percival.

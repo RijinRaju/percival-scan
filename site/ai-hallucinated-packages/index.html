@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Hallucinated Packages (Slopsquatting): How to Check Yours</title>
+<meta name="description" content="AI coding tools sometimes invent npm and PyPI package names that attackers then publish. How to check your package.json and requirements for fake, typosquatted and brand-new packages.">
+<link rel="canonical" href="https://percivalhq.dev/ai-hallucinated-packages/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Percival">
+<meta property="og:url" content="https://percivalhq.dev/ai-hallucinated-packages/">
+<meta property="og:title" content="AI-Hallucinated Packages (Slopsquatting): How to Check Yours">
+<meta property="og:description" content="AI coding tools sometimes invent npm and PyPI package names that attackers then publish. How to check your package.json and requirements for fake, typosquatted and brand-new packages.">
+<meta property="og:image" content="https://percivalhq.dev/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI-Hallucinated Packages (Slopsquatting): How to Check Yours">
+<meta name="twitter:description" content="AI coding tools sometimes invent npm and PyPI package names that attackers then publish. How to check your package.json and requirements for fake, typosquatted and brand-new packages.">
+<meta name="twitter:image" content="https://percivalhq.dev/og.png?v=2">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://percivalhq.dev/#org", "name": "Percival", "url": "https://percivalhq.dev/", "logo": "https://percivalhq.dev/favicon.svg", "sameAs": ["https://pypi.org/project/percivalhq/", "https://github.com/RijinRaju/percival-scan"]}, {"@type": "TechArticle", "headline": "AI-hallucinated packages and slopsquatting: how to check your dependencies", "description": "AI coding tools sometimes invent npm and PyPI package names that attackers then publish. How to check your package.json and requirements for fake, typosquatted and brand-new packages.", "url": "https://percivalhq.dev/ai-hallucinated-packages/", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@id": "https://percivalhq.dev/#org"}, "publisher": {"@id": "https://percivalhq.dev/#org"}, "about": {"@type": "SoftwareApplication", "name": "Percival", "url": "https://percivalhq.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://percivalhq.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://percivalhq.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "AI-hallucinated packages and slopsquatting", "item": "https://percivalhq.dev/ai-hallucinated-packages/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is slopsquatting?", "acceptedAnswer": {"@type": "Answer", "text": "Registering a package under a name that AI models tend to invent, so people who trust the AI's suggestion install the attacker's code."}}, {"@type": "Question", "name": "Does Percival support Python and JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It reads package.json and npm, pnpm and yarn lockfiles, plus requirements files, poetry.lock, uv.lock and Pipfile.lock."}}]}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/page.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f9bb66a2-b641-4eef-b996-7d9be3f3c8c2"></script>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="/" aria-label="Percival home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" fill="#fff" d="M17 11H47V37H27V53H17ZM27 20V28H37V20Z"/><rect x="27" y="20" width="10" height="8" fill="#ff7a1a"/></svg>Percival</a>
+<div class="links"><a href="/guides/">Guides</a><a href="/faq/">FAQ</a><a class="btn" href="/#install" data-umami-event="subpage-nav-start">Start free</a></div>
+</div></nav>
+<main>
+<div class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / AI-hallucinated packages and slopsquatting</div>
+<h1>AI-hallucinated packages and slopsquatting: how to check your dependencies</h1>
+<p class="meta">Updated 20 December 2026</p>
+<p class="lede">AI coding tools sometimes add dependencies that don&#x27;t exist. Attackers watch for those invented names and publish malware under them, which is called slopsquatting. Check every package in package.json, requirements.txt or pyproject.toml: it should exist, not be a near-miss spelling of a popular package, and not be a brand-new package with almost no downloads.</p>
+
+<h2>How the attack works</h2>
+<ol>
+<li>A model suggests <code>npm install some-plausible-name</code> for a package that was never published.</li>
+<li>The same invented names come up for many users, so attackers register them.</li>
+<li>The next person who follows the suggestion installs the attacker's code, which runs during install.</li>
+</ol>
+
+<h2>How to check by hand</h2>
+<ul>
+<li>Look up each dependency on npmjs.com or pypi.org. Confirm it exists and is the project you meant.</li>
+<li>Compare names character by character with the popular package you expected (<code>reqeusts</code> is not <code>requests</code>).</li>
+<li>Be suspicious of packages published in the last few weeks with very few downloads and no repository link.</li>
+</ul>
+
+<h2>Automated check</h2>
+<p>Percival checks every dependency against npm and PyPI. It flags names that don't exist, typosquats of popular packages, and brand-new unknown packages. It also checks the exact versions in your lockfile against published advisories (CVEs) and tells you which version to upgrade to. Only package names and versions are sent to the registries; use <code>--offline</code> to skip this.</p>
+<pre><code>uvx percivalhq scan --static-only</code></pre>
+<div class="try">
+<h2>Check your app in one command</h2>
+<p>Percival is a free security scanner that runs on your laptop. It reads your code, starts a private copy of your app with fake keys, attacks it, and hands each proven issue to your coding agent to fix.</p>
+<pre><code>uvx percivalhq scan</code></pre>
+<p>Or connect it to Claude Code: <code>claude mcp add percival -- uvx percivalhq mcp</code>, then ask “Run a security check on this app.”</p>
+<p><a class="btn" href="/#install" data-umami-event="guide-start-ai-hallucinated-packages">Start free</a></p>
+</div><h2>Questions</h2>
+<details><summary>What is slopsquatting?</summary><p>Registering a package under a name that AI models tend to invent, so people who trust the AI&#x27;s suggestion install the attacker&#x27;s code.</p></details>
+<details><summary>Does Percival support Python and JavaScript?</summary><p>Yes. It reads package.json and npm, pnpm and yarn lockfiles, plus requirements files, poetry.lock, uv.lock and Pipfile.lock.</p></details>
+<h2>Related guides</h2><div class="cards"><a href="/vibe-coding-security-checklist/"><b>Vibe coding security checklist</b><span>12 checks to run on an AI-built app before it goes live.</span></a><a href="/supabase-service-role-key-exposed/"><b>Supabase service role key exposed in the frontend</b><span>Find secret keys shipped to the browser, and rotate them.</span></a><a href="/lovable-app-security/"><b>Is my Lovable app secure? How to check a Lovable, Bolt or v0 app</b><span>Check an app from Lovable, Bolt, v0 or Replit before launch.</span></a><a href="/security-mcp-server/"><b>A security MCP server for Claude Code, Cursor and Windsurf</b><span>Let your coding agent scan, fix and re-test security issues.</span></a></div>
+</main>
+<footer><div class="wrap">
+<span>© Percival · Free security scanner for AI-built apps</span>
+<span><a href="/">Home</a> · <a href="/guides/">Guides</a> · <a href="/vibe-coding-security-checklist/">Checklist</a> · <a href="/alternatives/">Compare</a> · <a href="/faq/">FAQ</a> · <a href="https://pypi.org/project/percivalhq/" rel="noopener">PyPI</a> · <a href="/#report">Report an issue</a></span>
+</div></footer>
+</body>
+</html>

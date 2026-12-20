@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security MCP Server for Claude Code, Cursor and Windsurf</title>
+<meta name="description" content="Add a free security scanner to Claude Code, Cursor or Windsurf as an MCP server. Your agent scans the app, fixes each finding and re-tests it. No API key, runs locally.">
+<link rel="canonical" href="https://percivalhq.dev/security-mcp-server/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Percival">
+<meta property="og:url" content="https://percivalhq.dev/security-mcp-server/">
+<meta property="og:title" content="Security MCP Server for Claude Code, Cursor and Windsurf">
+<meta property="og:description" content="Add a free security scanner to Claude Code, Cursor or Windsurf as an MCP server. Your agent scans the app, fixes each finding and re-tests it. No API key, runs locally.">
+<meta property="og:image" content="https://percivalhq.dev/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Security MCP Server for Claude Code, Cursor and Windsurf">
+<meta name="twitter:description" content="Add a free security scanner to Claude Code, Cursor or Windsurf as an MCP server. Your agent scans the app, fixes each finding and re-tests it. No API key, runs locally.">
+<meta name="twitter:image" content="https://percivalhq.dev/og.png?v=2">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://percivalhq.dev/#org", "name": "Percival", "url": "https://percivalhq.dev/", "logo": "https://percivalhq.dev/favicon.svg", "sameAs": ["https://pypi.org/project/percivalhq/", "https://github.com/RijinRaju/percival-scan"]}, {"@type": "TechArticle", "headline": "A security MCP server for Claude Code, Cursor and Windsurf", "description": "Add a free security scanner to Claude Code, Cursor or Windsurf as an MCP server. Your agent scans the app, fixes each finding and re-tests it. No API key, runs locally.", "url": "https://percivalhq.dev/security-mcp-server/", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@id": "https://percivalhq.dev/#org"}, "publisher": {"@id": "https://percivalhq.dev/#org"}, "about": {"@type": "SoftwareApplication", "name": "Percival", "url": "https://percivalhq.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://percivalhq.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://percivalhq.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "A security MCP server for Claude Code, Cursor and Windsurf", "item": "https://percivalhq.dev/security-mcp-server/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the MCP server send my code to an AI model?", "acceptedAnswer": {"@type": "Answer", "text": "No. Percival itself never calls an AI model. Your coding agent already has your code; Percival only gives it findings."}}, {"@type": "Question", "name": "Does it cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. Percival is free, with unlimited scans and retests and no account."}}]}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/page.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f9bb66a2-b641-4eef-b996-7d9be3f3c8c2"></script>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="/" aria-label="Percival home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" fill="#fff" d="M17 11H47V37H27V53H17ZM27 20V28H37V20Z"/><rect x="27" y="20" width="10" height="8" fill="#ff7a1a"/></svg>Percival</a>
+<div class="links"><a href="/guides/">Guides</a><a href="/faq/">FAQ</a><a class="btn" href="/#install" data-umami-event="subpage-nav-start">Start free</a></div>
+</div></nav>
+<main>
+<div class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / A security MCP server for Claude Code, Cursor and Windsurf</div>
+<h1>A security MCP server for Claude Code, Cursor and Windsurf</h1>
+<p class="meta">Updated 20 December 2026</p>
+<p class="lede">Percival is a free MCP server that gives your coding agent three tools: scan, list_findings and retest. Add it to Claude Code with one command, ask for a security check, and the agent fixes each proven issue and re-attacks the app to confirm the fix. It runs on your machine, calls no AI model itself, and needs no API key.</p>
+
+<h2>Install</h2>
+<h3>Claude Code</h3>
+<pre><code>claude mcp add percival -- uvx percivalhq mcp</code></pre>
+<h3>Cursor</h3>
+<p>Add this to <code>.cursor/mcp.json</code> in your project:</p>
+<pre><code>{ "mcpServers": { "percival": { "command": "uvx", "args": ["percivalhq", "mcp"] } } }</code></pre>
+<h3>Windsurf and other MCP clients</h3>
+<p>Use the same command, <code>uvx</code> with the arguments <code>percivalhq mcp</code>, in the client's MCP settings. You need <a href="https://docs.astral.sh/uv/getting-started/installation/" rel="noopener">uv</a> installed.</p>
+
+<h2>What to ask</h2>
+<p>Try: “Run a Percival scan and fix what it finds.” The agent will:</p>
+<ol>
+<li>call <code>scan</code>, which runs the static checks and then attacks a private copy of your app;</li>
+<li>read each finding with <code>list_findings</code>, including the proof request and a suggested fix;</li>
+<li>edit your code;</li>
+<li>call <code>retest</code> to send the same attack again and confirm the hole is closed.</li>
+</ol>
+<p>After a round of fixes, ask for a full scan again. A fix can expose a new route that was hidden behind the old bug.</p>
+
+<h2>Why a scanner and not just “review my code for security”</h2>
+<p>An agent reviewing its own code gives you opinions. A scanner that runs your app and sends real requests gives you evidence: this URL, as this user, returned that data. The agent then has something concrete to fix, and a test that proves the fix worked. Percival's checks are deterministic, so the same code gives the same result every time.</p>
+
+<h2>What it checks</h2>
+<p>Leaked keys, cross-user data access (IDOR), API routes with no login, SQL and NoSQL injection, XSS, SSRF, open redirects, invented and typosquatted packages, dependency CVEs, error leaks, weak sessions and JWTs, CORS and security headers. See the <a href="/vibe-coding-security-checklist/">full checklist</a>.</p>
+<div class="try">
+<h2>Check your app in one command</h2>
+<p>Percival is a free security scanner that runs on your laptop. It reads your code, starts a private copy of your app with fake keys, attacks it, and hands each proven issue to your coding agent to fix.</p>
+<pre><code>uvx percivalhq scan</code></pre>
+<p>Or connect it to Claude Code: <code>claude mcp add percival -- uvx percivalhq mcp</code>, then ask “Run a security check on this app.”</p>
+<p><a class="btn" href="/#install" data-umami-event="guide-start-security-mcp-server">Start free</a></p>
+</div><h2>Questions</h2>
+<details><summary>Does the MCP server send my code to an AI model?</summary><p>No. Percival itself never calls an AI model. Your coding agent already has your code; Percival only gives it findings.</p></details>
+<details><summary>Does it cost anything?</summary><p>No. Percival is free, with unlimited scans and retests and no account.</p></details>
+<h2>Related guides</h2><div class="cards"><a href="/vibe-coding-security-checklist/"><b>Vibe coding security checklist</b><span>12 checks to run on an AI-built app before it goes live.</span></a><a href="/supabase-service-role-key-exposed/"><b>Supabase service role key exposed in the frontend</b><span>Find secret keys shipped to the browser, and rotate them.</span></a><a href="/lovable-app-security/"><b>Is my Lovable app secure? How to check a Lovable, Bolt or v0 app</b><span>Check an app from Lovable, Bolt, v0 or Replit before launch.</span></a><a href="/idor-check/"><b>How to check if users can see other users&#x27; data (IDOR)</b><span>Test whether one user can read another user&#x27;s records.</span></a></div>
+</main>
+<footer><div class="wrap">
+<span>© Percival · Free security scanner for AI-built apps</span>
+<span><a href="/">Home</a> · <a href="/guides/">Guides</a> · <a href="/vibe-coding-security-checklist/">Checklist</a> · <a href="/alternatives/">Compare</a> · <a href="/faq/">FAQ</a> · <a href="https://pypi.org/project/percivalhq/" rel="noopener">PyPI</a> · <a href="/#report">Report an issue</a></span>
+</div></footer>
+</body>
+</html>
