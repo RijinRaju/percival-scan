@@ -1,0 +1,14 @@
+name = "percival-issues"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+GH_REPO = "RijinRaju/percival-scan"
+ALLOWED_ORIGINS = "https://percivalhq.dev,https://www.percivalhq.dev"
+
+# At most 3 reports per visitor IP per minute (free Workers rate-limiting binding).
+[[ratelimits]]
+name = "REPORT_LIMITER"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }

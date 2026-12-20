@@ -137,6 +137,15 @@ nav .btn{min-height:38px;padding:0 16px;font-size:14px}
 .signup{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .signup input{flex:1;min-width:200px;min-height:44px;background:#000;border:1px solid var(--line);border-radius:10px;padding:0 14px;color:var(--ink);font:15px "Geist"}
 .signup input:focus{outline:2px solid var(--b);outline-offset:1px}
+.report{max-width:560px;width:calc(100% - 32px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:26px}
+.report::backdrop{background:rgba(0,0,0,.7)}
+.report h3{margin:0 0 6px}
+.report label{display:block;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.report input,.report textarea,.report select{width:100%;box-sizing:border-box;background:#000;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);font:15px "Geist",sans-serif}
+.report textarea{min-height:110px;resize:vertical}
+.report input:focus,.report textarea:focus,.report select:focus{outline:2px solid var(--b);outline-offset:1px}
+.report .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.report .hp{position:absolute;left:-9999px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 .faq{max-width:760px;margin:40px auto 0;text-align:left}
@@ -301,6 +310,7 @@ footer a:hover{color:var(--ink)}
       <details><summary>Does Percival collect anything?</summary><p>Anonymous usage counts after each scan: a random install id, Percival and OS versions, whether it ran in CI, and the number of findings. That's how we tell real users from download bots. It never sends your code, file names, paths, URLs or secrets. Turn it off with <code>percivalhq telemetry off</code> or <code>DO_NOT_TRACK=1</code>.</p></details>
       <details><summary>Can a scan change or delete my data?</summary><p>The attack checks only send GET, HEAD and OPTIONS requests and never send destructive queries. Still, point it at a local or staging database, not production.</p></details>
       <details><summary>What do I need installed?</summary><p>Only uv (a one-line install). If Docker is running, Percival tests your app in a container. Without it, Percival starts your app on 127.0.0.1 with fake keys, so your dependencies need to be installed. Percival supports Next.js, React, Express and FastAPI apps, including Supabase and Stripe.</p></details>
+      <details><summary>How do I report a bug or ask for a feature?</summary><p>Use the <a href="#report" data-report>Report an issue</a> form. Reports are posted publicly on our GitHub, so please don't include keys, passwords or private code.</p></details>
     </div>
   </div>
 </section>
@@ -319,9 +329,33 @@ footer a:hover{color:var(--ink)}
 <footer>
   <div class="wrap">
     <span>© Percival</span>
-    <span><a href="#privacy">Privacy</a> · <a href="#updates">Updates</a> · <a href="https://github.com/RijinRaju/percival-scan/issues" rel="noopener" data-umami-event="footer-contact">Contact</a></span>
+    <span><a href="#privacy">Privacy</a> · <a href="#updates">Updates</a> · <a href="#report" data-report data-umami-event="footer-report">Report an issue</a></span>
   </div>
 </footer>
+
+<dialog class="report" id="report" aria-labelledby="report-h">
+  <!-- Set data-endpoint to the deployed worker URL, e.g. https://percival-issues.<you>.workers.dev/report -->
+  <form id="report-form" method="dialog" data-endpoint="">
+    <h3 id="report-h">Report an issue</h3>
+    <p class="fine" style="margin-top:0">Found a bug or have an idea? Tell us here. Reports are posted publicly, so don't include keys, passwords or private code.</p>
+    <label for="r-kind">Type</label>
+    <select id="r-kind" name="kind"><option value="bug">Bug</option><option value="idea">Feature idea</option><option value="question">Question</option></select>
+    <label for="r-title">Short title</label>
+    <input id="r-title" name="title" required minlength="5" maxlength="120" placeholder="Scan crashes on a Next.js 15 app">
+    <label for="r-details">What happened?</label>
+    <textarea id="r-details" name="details" required minlength="10" maxlength="5000" placeholder="What you ran, what you expected, and what you saw. Paste the error if there was one."></textarea>
+    <label for="r-steps">Steps to reproduce (optional)</label>
+    <textarea id="r-steps" name="steps" maxlength="3000" style="min-height:70px"></textarea>
+    <label for="r-version">Percival version (optional)</label>
+    <input id="r-version" name="version" maxlength="40" placeholder="uvx percivalhq --version">
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="fine" id="report-msg" role="status"></p>
+    <div class="row">
+      <button class="btn" type="button" id="report-close">Close</button>
+      <button class="btn pri" type="submit" id="report-send">Send report</button>
+    </div>
+  </form>
+</dialog>
 
 <script>
 {
@@ -347,6 +381,34 @@ footer a:hover{color:var(--ink)}
     window.umami.track("signup", { source: "site" });
     form.reset();
     msg.textContent = "Thanks, you're on the list.";
+  });
+}
+{
+  const dlg = document.getElementById("report");
+  const form = document.getElementById("report-form");
+  const msg = document.getElementById("report-msg");
+  const send = document.getElementById("report-send");
+  const open = () => { msg.textContent = ""; if (!dlg.open) dlg.showModal(); };
+  document.querySelectorAll("[data-report]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(); }));
+  if (location.hash === "#report") open();
+  document.getElementById("report-close").addEventListener("click", () => dlg.close());
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) { msg.textContent = "Reporting isn't switched on yet. Please try again later."; return; }
+    const data = Object.fromEntries(new FormData(form));
+    send.disabled = true; msg.textContent = "Sending...";
+    try {
+      const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) { msg.textContent = out.error || "Something went wrong. Please try again."; return; }
+      form.reset();
+      msg.textContent = out.number ? "Thanks! We got it as issue #" + out.number + "." : "Thanks! We got it.";
+      if (window.umami) window.umami.track("report-issue", { kind: data.kind });
+    } catch (err) {
+      msg.textContent = "Couldn't reach our server. Check your connection and try again.";
+    } finally { send.disabled = false; }
   });
 }
 </script>
