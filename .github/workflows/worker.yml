@@ -27,7 +27,11 @@ jobs:
             -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}")
           echo "GitHub answered $code for the token on ${{ github.repository }}"
           if [ "$code" = "200" ]; then
-            echo "Token can see the repo. Push permission: $(grep -o '"push": *[a-z]*' /tmp/gh.json || echo unknown)"
+            # An empty title opens nothing: 422 means the token may write issues, 403/404 means it may not.
+            w=$(curl -s -o /tmp/w.json -w '%{http_code}' -X POST -H "Authorization: Bearer $GH_ISSUES_TOKEN" \
+              -H "Accept: application/vnd.github+json" -d '{"title":""}' "https://api.github.com/repos/${{ github.repository }}/issues")
+            echo "Issue-write probe answered $w: $(head -c 200 /tmp/w.json)"
+            if [ "$w" != "422" ]; then echo "::warning::GH_ISSUES_TOKEN can't create issues (HTTP $w). Give it Issues: Read and write."; fi
           else
             echo "::warning::GH_ISSUES_TOKEN got HTTP $code. It must include ${{ github.repository }} with Issues: Read and write."
           fi
