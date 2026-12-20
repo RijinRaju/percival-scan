@@ -54,28 +54,39 @@ export default {
     const fromCli = !origin && input.source === "cli";
     if (!origin && !fromCli) return reply(403, { error: "Reports are only accepted from percivalhq.dev." });
 
-    const res = await fetch(`https://api.github.com/repos/${env.GH_REPO}/issues`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.GH_ISSUES_TOKEN}`,
-        Accept: "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "percival-issue-reporter",
-      },
-      body: JSON.stringify({
-        title: `[${KINDS[kind]}] ${quiet(clean.title)}`,
-        body: issueBody(kind, clean, fromCli),
-        labels: [fromCli ? "from-cli" : "from-site", kind],
-      }),
-    });
+    const payload = {
+      title: `[${KINDS[kind]}] ${quiet(clean.title)}`,
+      body: issueBody(kind, clean, fromCli),
+      labels: [fromCli ? "from-cli" : "from-site", kind],
+    };
+    let res = await createIssue(env, payload);
+    if (res.status === 403 || res.status === 422) {
+      // A token that can't apply labels still gets the report through.
+      console.log("GitHub refused with labels:", res.status, await res.text());
+      delete payload.labels;
+      res = await createIssue(env, payload);
+    }
     if (!res.ok) {
       console.log("GitHub said", res.status, await res.text());
-      return reply(502, { error: "We couldn't save your report just now. Please try again in a few minutes." });
+      return reply(502, { error: `We couldn't save your report just now (code ${res.status}). Please try again in a few minutes.` });
     }
     const issue = await res.json();
     return reply(201, { ok: true, number: issue.number });
   },
 };
+
+function createIssue(env, payload) {
+  return fetch(`https://api.github.com/repos/${env.GH_REPO}/issues`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.GH_ISSUES_TOKEN}`,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "percival-issue-reporter",
+    },
+    body: JSON.stringify(payload),
+  });
+}
 
 // Stop reporters from pinging GitHub users or teams with @mentions.
 function quiet(text) {

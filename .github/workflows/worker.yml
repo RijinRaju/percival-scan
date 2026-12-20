@@ -18,6 +18,23 @@ jobs:
       - name: Skip until Cloudflare secrets are added
         if: env.HAS_CF != 'true'
         run: echo "::notice::Add CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and GH_ISSUES_TOKEN repo secrets to deploy the issue reporter."
+      - name: Check the GitHub token can open issues here
+        if: env.HAS_CF == 'true'
+        env:
+          GH_ISSUES_TOKEN: ${{ secrets.GH_ISSUES_TOKEN }}
+        run: |
+          code=$(curl -s -o /tmp/gh.json -w '%{http_code}' -H "Authorization: Bearer $GH_ISSUES_TOKEN" \
+            -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}")
+          echo "GitHub answered $code for the token on ${{ github.repository }}"
+          if [ "$code" = "200" ]; then
+            # An empty title opens nothing: 422 means the token may write issues, 403/404 means it may not.
+            w=$(curl -s -o /tmp/w.json -w '%{http_code}' -X POST -H "Authorization: Bearer $GH_ISSUES_TOKEN" \
+              -H "Accept: application/vnd.github+json" -d '{"title":""}' "https://api.github.com/repos/${{ github.repository }}/issues")
+            echo "Issue-write probe answered $w: $(head -c 200 /tmp/w.json)"
+            if [ "$w" != "422" ]; then echo "::warning::GH_ISSUES_TOKEN can't create issues (HTTP $w). Give it Issues: Read and write."; fi
+          else
+            echo "::warning::GH_ISSUES_TOKEN got HTTP $code. It must include ${{ github.repository }} with Issues: Read and write."
+          fi
       - uses: cloudflare/wrangler-action@v3
         if: env.HAS_CF == 'true'
         with:
