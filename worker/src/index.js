@@ -23,7 +23,9 @@ export default {
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (request.method !== "POST" || new URL(request.url).pathname !== "/report") return reply(404, { error: "Not found." });
-    if (!cors["Access-Control-Allow-Origin"]) return reply(403, { error: "Reports are only accepted from percivalhq.dev." });
+    // Browsers must come from percivalhq.dev. The percivalhq CLI sends no Origin header
+    // (crash reports, only after the user says yes).
+    if (origin && !cors["Access-Control-Allow-Origin"]) return reply(403, { error: "Reports are only accepted from percivalhq.dev." });
 
     if (env.REPORT_LIMITER) {
       const ip = request.headers.get("CF-Connecting-IP") || "unknown";
@@ -49,6 +51,8 @@ export default {
       clean[field] = value;
     }
     const kind = KINDS[input.kind] ? input.kind : "bug";
+    const fromCli = !origin && input.source === "cli";
+    if (!origin && !fromCli) return reply(403, { error: "Reports are only accepted from percivalhq.dev." });
 
     const res = await fetch(`https://api.github.com/repos/${env.GH_REPO}/issues`, {
       method: "POST",
@@ -60,8 +64,8 @@ export default {
       },
       body: JSON.stringify({
         title: `[${KINDS[kind]}] ${quiet(clean.title)}`,
-        body: issueBody(kind, clean),
-        labels: ["from-site", kind],
+        body: issueBody(kind, clean, fromCli),
+        labels: [fromCli ? "from-cli" : "from-site", kind],
       }),
     });
     if (!res.ok) {
@@ -78,10 +82,11 @@ function quiet(text) {
   return text.replace(/@(?=[A-Za-z0-9])/g, "@\u200b");
 }
 
-function issueBody(kind, r) {
+function issueBody(kind, r, fromCli) {
   const parts = [`**What happened**\n\n${quiet(r.details)}`];
   if (r.steps) parts.push(`**Steps to reproduce**\n\n${quiet(r.steps)}`);
   if (r.version) parts.push(`**Percival version:** \`${r.version.replace(/`/g, "")}\``);
-  parts.push(`---\n_Sent from the ${KINDS[kind].toLowerCase()} form on percivalhq.dev._`);
+  parts.push(fromCli ? "---\n_Crash report sent from the percivalhq CLI after the user agreed._"
+    : `---\n_Sent from the ${KINDS[kind].toLowerCase()} form on percivalhq.dev._`);
   return parts.join("\n\n");
 }
