@@ -26,4 +26,4 @@ CI gate: `uvx percivalhq scan --static-only --fail-on high` exits 1 on high or c
 - [A security MCP server for Claude Code, Cursor and Windsurf](https://percivalhq.dev/security-mcp-server/): Let your coding agent scan, fix and re-test security issues.
 - [How to check if users can see other users' data (IDOR)](https://percivalhq.dev/idor-check/): Test whether one user can read another user's records.
 - [AI-hallucinated packages and slopsquatting](https://percivalhq.dev/ai-hallucinated-packages/): Catch invented, typosquatted and brand-new packages.
-- [Security scanners for AI-built apps, compared](https://percivalhq.dev/alternatives/): URL scanners, repo scanners, SAST platforms and Percival.
+- [Free vibe coding security scanners compared (2026)](https://percivalhq.dev/alternatives/): ScanVibe, SimplyScan, VibeGuard, VibeWShield, VibeDoctor and Percival.
