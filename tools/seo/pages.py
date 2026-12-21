@@ -284,13 +284,36 @@ faq=[
 PAGES.append(dict(
 slug="alternatives",
 nav="Compare",
-title="Vibe Coding Security Scanners Compared: Percival vs Alternatives",
-description="How security scanners for AI-built apps compare: URL scanners, repo scanners, Snyk-style platforms, builder scans, and Percival.",
-h1="Security scanners for AI-built apps, compared",
-card="URL scanners, repo scanners, SAST platforms and Percival.",
-lede="Security scanners for vibe-coded apps fall into four groups: URL scanners that check a deployed site from outside, web tools that scan your GitHub repo, code and dependency platforms such as Snyk, Semgrep and Aikido, and scans built into app builders like Lovable. Percival is different in one way: it runs on your machine, starts your app with fake keys, proves issues with real requests, and hands fixes to your coding agent over MCP.",
+title="Free Vibe Coding Security Scanners Compared (2026)",
+description="ScanVibe, SimplyScan, VibeGuard, VibeWShield, VibeDoctor and Percival compared: how each scans, what's free, and which one fits your app.",
+h1="Free vibe coding security scanners compared (2026)",
+card="ScanVibe, SimplyScan, VibeGuard, VibeWShield, VibeDoctor and Percival.",
+lede="The free scanners for vibe-coded apps split by what they look at. ScanVibe, SimplyScan and VibeWShield scan your deployed URL. VibeGuard scans code you paste or connect. VibeDoctor scans your GitHub repo and your live site. Percival is the one that runs entirely on your laptop: it reads your code, starts a private copy of your app with fake keys, proves each issue with a real request, including one user reading another's data, and your coding agent fixes it over MCP.",
 body="""
-<h2>At a glance</h2>
+<h2>The free scanners, side by side</h2>
+<table>
+<thead><tr><th>Tool</th><th>What it scans</th><th>Signup</th><th>Free tier</th><th>Attacks a running app</th><th>MCP for your agent</th></tr></thead>
+<tbody>
+<tr><td><a href="https://scanvibe.dev/en" rel="noopener nofollow">ScanVibe</a></td><td>Your deployed URL, passively</td><td>No</td><td>Unlimited scans; Pro $9/mo</td><td>No (passive checks)</td><td>Not mentioned</td></tr>
+<tr><td><a href="https://simplyscan.io/" rel="noopener nofollow">SimplyScan</a></td><td>Your public URL; public GitHub repo on Pro</td><td>Yes</td><td>27 checks, 2 rescans; Pro $14.99 a scan</td><td>Not stated</td><td>Paid plans</td></tr>
+<tr><td><a href="https://vibeg.io/" rel="noopener nofollow">VibeGuard</a></td><td>Code you paste, upload or connect from GitHub</td><td>Yes</td><td>1 scan a month, JS/TS; Pro $19/mo</td><td>No (code analysis)</td><td>Not mentioned</td></tr>
+<tr><td><a href="https://vibewshield.com/" rel="noopener nofollow">VibeWShield</a></td><td>Your deployed URL, black-box</td><td>Quick scan: no. Deep scan: yes</td><td>Quick scan</td><td>Yes, from outside</td><td>Not for your agent (it audits MCP servers)</td></tr>
+<tr><td><a href="https://vibedoctor.io/" rel="noopener nofollow">VibeDoctor</a></td><td>Your GitHub repo and live site</td><td>Yes</td><td>“Free Week”, one project</td><td>Not stated</td><td>Yes</td></tr>
+<tr><td><b>Percival</b></td><td>Your code and a private local copy of your app</td><td>No</td><td>Everything, unlimited</td><td>Yes, read-only requests, with two test users</td><td>Yes, free</td></tr>
+</tbody>
+</table>
+<p class="meta">From each tool's own homepage on 21 December 2026. Plans change; check their sites.</p>
+
+<h2>Which one to use</h2>
+<ul>
+<li><b>You only have a live URL and want a 15-second check:</b> ScanVibe or VibeWShield's quick scan. Good for headers, TLS and exposed files on what's already deployed.</li>
+<li><b>You want security plus speed, SEO and uptime in one report:</b> SimplyScan or VibeDoctor.</li>
+<li><b>You want to check a snippet of code:</b> VibeGuard.</li>
+<li><b>You want to find and fix holes before you deploy, without uploading code or keys:</b> Percival. It tests your app logged in as two different users, which is how cross-user data leaks (the most damaging bug in AI-built apps) are proven.</li>
+</ul>
+<p>They work well together. A sensible routine: Percival on your machine before each deploy, and a URL scanner on the live site after.</p>
+
+<h2>Scanner types</h2>
 <table>
 <thead><tr><th></th><th>URL scanners</th><th>Repo-upload scanners</th><th>SAST and dependency platforms</th><th>Percival</th></tr></thead>
 <tbody>
@@ -326,6 +349,8 @@ body="""
 <p>Percival works well alongside the others. For example, run Percival before you deploy and a URL scanner after.</p>
 """,
 faq=[
+("What is the best free security scanner for vibe-coded apps?", "It depends on what you have. For a deployed URL, ScanVibe and VibeWShield's quick scan are fast and free. To test your app before it's deployed, with your code and a real login as two users, Percival is free, local and fixes issues through your coding agent."),
+("Which vibe coding scanner doesn't upload my code?", "Percival runs entirely on your machine. URL scanners like ScanVibe also don't need your code, but they can only test what's public on your live site."),
 ("Is Percival a Snyk alternative?", "For solo builders checking an AI-built app before launch, yes. Percival covers leaked keys, dependency CVEs and risky code, and adds attack-based checks like cross-user data access. Teams that need dashboards and policy enforcement across many repos may still want a platform like Snyk."),
 ],
 ))
