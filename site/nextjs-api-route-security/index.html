@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next.js API Route Security: Protect Every Route and Server Action</title>
+<meta name="description" content="How to check that every Next.js API route and server action checks login and ownership, why middleware alone is not enough, and how to test it.">
+<link rel="canonical" href="https://percivalhq.dev/nextjs-api-route-security/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Percival">
+<meta property="og:url" content="https://percivalhq.dev/nextjs-api-route-security/">
+<meta property="og:title" content="Next.js API Route Security: Protect Every Route and Server Action">
+<meta property="og:description" content="How to check that every Next.js API route and server action checks login and ownership, why middleware alone is not enough, and how to test it.">
+<meta property="og:image" content="https://percivalhq.dev/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Next.js API Route Security: Protect Every Route and Server Action">
+<meta name="twitter:description" content="How to check that every Next.js API route and server action checks login and ownership, why middleware alone is not enough, and how to test it.">
+<meta name="twitter:image" content="https://percivalhq.dev/og.png?v=2">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://percivalhq.dev/#org", "name": "Percival", "url": "https://percivalhq.dev/", "logo": "https://percivalhq.dev/favicon.svg", "sameAs": ["https://pypi.org/project/percivalhq/", "https://github.com/RijinRaju/percival-scan"]}, {"@type": "TechArticle", "headline": "Next.js API route security: protect every route and server action", "description": "How to check that every Next.js API route and server action checks login and ownership, why middleware alone is not enough, and how to test it.", "url": "https://percivalhq.dev/nextjs-api-route-security/", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@id": "https://percivalhq.dev/#org"}, "publisher": {"@id": "https://percivalhq.dev/#org"}, "about": {"@type": "SoftwareApplication", "name": "Percival", "url": "https://percivalhq.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://percivalhq.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://percivalhq.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "Next.js API route security", "item": "https://percivalhq.dev/nextjs-api-route-security/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Next.js middleware enough to protect API routes?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use middleware for redirects, but check the session and ownership inside each route handler and server action, so a matcher mistake can't expose data."}}, {"@type": "Question", "name": "Are server actions public?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each server action can be called with a POST request by anyone who can load your site, so treat its arguments as untrusted input."}}]}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/page.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f9bb66a2-b641-4eef-b996-7d9be3f3c8c2"></script>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="/" aria-label="Percival home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" fill="#fff" d="M17 11H47V37H27V53H17ZM27 20V28H37V20Z"/><rect x="27" y="20" width="10" height="8" fill="#ff7a1a"/></svg>Percival</a>
+<div class="links"><a href="/guides/">Guides</a><a href="/faq/">FAQ</a><a class="btn" href="/#install" data-umami-event="subpage-nav-start">Start free</a></div>
+</div></nav>
+<main>
+<div class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Next.js API route security</div>
+<h1>Next.js API route security: protect every route and server action</h1>
+<p class="meta">Updated 21 December 2026</p>
+<p class="lede">In a Next.js app, every API route handler and every server action is a public endpoint that anyone can call directly. Each one must check the session and check that the user owns the data it touches. Middleware and hidden UI buttons are not enough. Test by calling each route with no cookie and with another user&#x27;s cookie.</p>
+
+<h2>The common mistakes</h2>
+<ul>
+<li><b>Only the page is protected.</b> The dashboard redirects to login, but <code>/api/projects</code> behind it answers anyone.</li>
+<li><b>Login is checked, ownership is not.</b> <code>/api/invoices/[id]</code> checks that someone is logged in, then returns any invoice by id. See <a href="/idor-check/">IDOR</a>.</li>
+<li><b>Server actions are trusted.</b> A server action is an HTTP endpoint too. If it takes a <code>userId</code> or <code>orgId</code> argument from the client, a user can change it.</li>
+<li><b>Middleware matcher gaps.</b> The middleware <code>matcher</code> leaves out a path, or the route is reachable under another path.</li>
+</ul>
+
+<h2>The pattern to use</h2>
+<pre><code>// app/api/invoices/[id]/route.ts
+export async function GET(req: Request, { params }: { params: { id: string } }) {
+  const session = await auth();              // your auth library
+  if (!session) return new Response(null, { status: 401 });
+
+  const invoice = await db.invoice.findFirst({
+    where: { id: params.id, userId: session.user.id },  // ownership in the query
+  });
+  if (!invoice) return new Response(null, { status: 404 });
+  return Response.json(invoice);
+}</code></pre>
+<p>In server actions, read the user from the session on the server. Never take the user or organisation id from the arguments.</p>
+
+<h2>How to test it</h2>
+<ol>
+<li>List every file under <code>app/api</code> (or <code>pages/api</code>) and every <code>"use server"</code> function.</li>
+<li>Call each GET route with no cookie. Anything that returns data is open.</li>
+<li>Call each route that takes an id with another test user's cookie. Anything other than 401, 403 or 404 is a leak.</li>
+<li>Check that error responses don't include stack traces or SQL.</li>
+</ol>
+
+<h2>Automate it</h2>
+<p>Percival reads your routes from the code, starts your Next.js app on <code>127.0.0.1</code> with fake keys, calls each route with no login, and with two test users runs the cross-user check. It also flags secrets in <code>NEXT_PUBLIC_</code> variables, error leaks, injection, and missing security headers.</p>
+<div class="try">
+<h2>Check your app in one command</h2>
+<p>Percival is a free security scanner that runs on your laptop. It reads your code, starts a private copy of your app with fake keys, attacks it, and hands each proven issue to your coding agent to fix.</p>
+<pre><code>uvx percivalhq scan</code></pre>
+<p>Or connect it to Claude Code: <code>claude mcp add percival -- uvx percivalhq mcp</code>, then ask “Run a security check on this app.”</p>
+<p><a class="btn" href="/#install" data-umami-event="guide-start-nextjs-api-route-security">Start free</a></p>
+</div><h2>Questions</h2>
+<details><summary>Is Next.js middleware enough to protect API routes?</summary><p>No. Use middleware for redirects, but check the session and ownership inside each route handler and server action, so a matcher mistake can&#x27;t expose data.</p></details>
+<details><summary>Are server actions public?</summary><p>Yes. Each server action can be called with a POST request by anyone who can load your site, so treat its arguments as untrusted input.</p></details>
+<h2>Related guides</h2><div class="cards"><a href="/vibe-coding-security-checklist/"><b>Vibe coding security checklist</b><span>12 checks to run on an AI-built app before it goes live.</span></a><a href="/supabase-service-role-key-exposed/"><b>Supabase service role key exposed in the frontend</b><span>Find secret keys shipped to the browser, and rotate them.</span></a><a href="/supabase-rls-check/"><b>Supabase RLS check</b><span>Check that Row Level Security protects every table.</span></a><a href="/stripe-secret-key-exposed/"><b>Stripe secret key exposed</b><span>Roll a leaked sk_live_ key and stop it leaking again.</span></a></div>
+</main>
+<footer><div class="wrap">
+<span>© Percival · Free security scanner for AI-built apps</span>
+<span><a href="/">Home</a> · <a href="/guides/">Guides</a> · <a href="/vibe-coding-security-checklist/">Checklist</a> · <a href="/alternatives/">Compare</a> · <a href="/faq/">FAQ</a> · <a href="https://pypi.org/project/percivalhq/" rel="noopener">PyPI</a> · <a href="/#report">Report an issue</a></span>
+</div></footer>
+</body>
+</html>
