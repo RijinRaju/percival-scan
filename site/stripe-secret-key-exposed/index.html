@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe Secret Key Exposed? What to Do in the First Hour</title>
+<meta name="description" content="Leaked your Stripe secret key (sk_live_) in frontend code or a public repo? How to roll it, check for misuse, and stop it happening again.">
+<link rel="canonical" href="https://percivalhq.dev/stripe-secret-key-exposed/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Percival">
+<meta property="og:url" content="https://percivalhq.dev/stripe-secret-key-exposed/">
+<meta property="og:title" content="Stripe Secret Key Exposed? What to Do in the First Hour">
+<meta property="og:description" content="Leaked your Stripe secret key (sk_live_) in frontend code or a public repo? How to roll it, check for misuse, and stop it happening again.">
+<meta property="og:image" content="https://percivalhq.dev/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stripe Secret Key Exposed? What to Do in the First Hour">
+<meta name="twitter:description" content="Leaked your Stripe secret key (sk_live_) in frontend code or a public repo? How to roll it, check for misuse, and stop it happening again.">
+<meta name="twitter:image" content="https://percivalhq.dev/og.png?v=2">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://percivalhq.dev/#org", "name": "Percival", "url": "https://percivalhq.dev/", "logo": "https://percivalhq.dev/favicon.svg", "sameAs": ["https://pypi.org/project/percivalhq/", "https://github.com/RijinRaju/percival-scan"]}, {"@type": "TechArticle", "headline": "Stripe secret key exposed: what to do in the first hour", "description": "Leaked your Stripe secret key (sk_live_) in frontend code or a public repo? How to roll it, check for misuse, and stop it happening again.", "url": "https://percivalhq.dev/stripe-secret-key-exposed/", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@id": "https://percivalhq.dev/#org"}, "publisher": {"@id": "https://percivalhq.dev/#org"}, "about": {"@type": "SoftwareApplication", "name": "Percival", "url": "https://percivalhq.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://percivalhq.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://percivalhq.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "Stripe secret key exposed", "item": "https://percivalhq.dev/stripe-secret-key-exposed/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the Stripe publishable key safe to expose?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Keys starting with pk_ are meant for the browser. Keys starting with sk_ or rk_ must stay on the server."}}, {"@type": "Question", "name": "I leaked a test key (sk_test_). Do I need to roll it?", "acceptedAnswer": {"@type": "Answer", "text": "Test keys can't move real money, but roll it anyway and fix the leak, because the same mistake will leak the live key next."}}]}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/page.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f9bb66a2-b641-4eef-b996-7d9be3f3c8c2"></script>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="/" aria-label="Percival home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" fill="#fff" d="M17 11H47V37H27V53H17ZM27 20V28H37V20Z"/><rect x="27" y="20" width="10" height="8" fill="#ff7a1a"/></svg>Percival</a>
+<div class="links"><a href="/guides/">Guides</a><a href="/faq/">FAQ</a><a class="btn" href="/#install" data-umami-event="subpage-nav-start">Start free</a></div>
+</div></nav>
+<main>
+<div class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Stripe secret key exposed</div>
+<h1>Stripe secret key exposed: what to do in the first hour</h1>
+<p class="meta">Updated 21 December 2026</p>
+<p class="lede">If your Stripe secret key (sk_live_...) was in frontend code, a public repo or a build log, roll it in the Stripe dashboard right away, put the new key on your server, then check recent activity for charges, refunds, payouts or webhook changes you didn&#x27;t make. Only the publishable key (pk_live_...) belongs in the browser.</p>
+
+<h2>Step by step</h2>
+<ol>
+<li><b>Roll the key.</b> In the Stripe dashboard, open <b>Developers → API keys</b> and roll the secret key. Stripe lets you choose when the old key stops working; choose now unless your server can't be updated in time.</li>
+<li><b>Deploy the new key</b> to your server's environment variables only.</li>
+<li><b>Check for misuse.</b> Review recent payments, refunds, payouts, customers and webhook endpoints, and the request logs under <b>Developers → Logs</b>.</li>
+<li><b>Remember the history.</b> Deleting the line isn't enough if it was pushed: the old key is in git history and old builds. Rolling the key is what makes it useless.</li>
+<li><b>Use restricted keys.</b> For a server that only needs a few actions, create a restricted key with just those permissions.</li>
+</ol>
+
+<h2>How it ends up in the browser</h2>
+<ul>
+<li>A variable named <code>NEXT_PUBLIC_STRIPE_SECRET_KEY</code> or <code>VITE_STRIPE_SECRET_KEY</code>. Those prefixes ship the value to every visitor.</li>
+<li>Checkout or refund code written in a client component instead of an API route.</li>
+<li>An env file committed to a public repo.</li>
+</ul>
+
+<h2>Check before you deploy</h2>
+<p>Percival scans your client code and build output for Stripe, OpenAI, Anthropic, AWS, GitHub and Supabase secret keys, flags secrets in <code>NEXT_PUBLIC_</code> and <code>VITE_</code> variables, and finds env and key files committed to git. It runs locally and never sends your keys anywhere. See also <a href="/supabase-service-role-key-exposed/">exposed Supabase keys</a>.</p>
+<div class="try">
+<h2>Check your app in one command</h2>
+<p>Percival is a free security scanner that runs on your laptop. It reads your code, starts a private copy of your app with fake keys, attacks it, and hands each proven issue to your coding agent to fix.</p>
+<pre><code>uvx percivalhq scan</code></pre>
+<p>Or connect it to Claude Code: <code>claude mcp add percival -- uvx percivalhq mcp</code>, then ask “Run a security check on this app.”</p>
+<p><a class="btn" href="/#install" data-umami-event="guide-start-stripe-secret-key-exposed">Start free</a></p>
+</div><h2>Questions</h2>
+<details><summary>Is the Stripe publishable key safe to expose?</summary><p>Yes. Keys starting with pk_ are meant for the browser. Keys starting with sk_ or rk_ must stay on the server.</p></details>
+<details><summary>I leaked a test key (sk_test_). Do I need to roll it?</summary><p>Test keys can&#x27;t move real money, but roll it anyway and fix the leak, because the same mistake will leak the live key next.</p></details>
+<h2>Related guides</h2><div class="cards"><a href="/vibe-coding-security-checklist/"><b>Vibe coding security checklist</b><span>12 checks to run on an AI-built app before it goes live.</span></a><a href="/supabase-service-role-key-exposed/"><b>Supabase service role key exposed in the frontend</b><span>Find secret keys shipped to the browser, and rotate them.</span></a><a href="/supabase-rls-check/"><b>Supabase RLS check</b><span>Check that Row Level Security protects every table.</span></a><a href="/nextjs-api-route-security/"><b>Next.js API route security</b><span>Make sure every API route and server action checks login.</span></a></div>
+</main>
+<footer><div class="wrap">
+<span>© Percival · Free security scanner for AI-built apps</span>
+<span><a href="/">Home</a> · <a href="/guides/">Guides</a> · <a href="/vibe-coding-security-checklist/">Checklist</a> · <a href="/alternatives/">Compare</a> · <a href="/faq/">FAQ</a> · <a href="https://pypi.org/project/percivalhq/" rel="noopener">PyPI</a> · <a href="/#report">Report an issue</a></span>
+</div></footer>
+</body>
+</html>

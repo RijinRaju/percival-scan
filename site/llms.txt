@@ -19,6 +19,9 @@ CI gate: `uvx percivalhq scan --static-only --fail-on high` exits 1 on high or c
 
 - [Vibe coding security checklist](https://percivalhq.dev/vibe-coding-security-checklist/): 12 checks to run on an AI-built app before it goes live.
 - [Supabase service role key exposed in the frontend](https://percivalhq.dev/supabase-service-role-key-exposed/): Find secret keys shipped to the browser, and rotate them.
+- [Supabase RLS check](https://percivalhq.dev/supabase-rls-check/): Check that Row Level Security protects every table.
+- [Next.js API route security](https://percivalhq.dev/nextjs-api-route-security/): Make sure every API route and server action checks login.
+- [Stripe secret key exposed](https://percivalhq.dev/stripe-secret-key-exposed/): Roll a leaked sk_live_ key and stop it leaking again.
 - [Is my Lovable app secure? How to check a Lovable, Bolt or v0 app](https://percivalhq.dev/lovable-app-security/): Check an app from Lovable, Bolt, v0 or Replit before launch.
 - [A security MCP server for Claude Code, Cursor and Windsurf](https://percivalhq.dev/security-mcp-server/): Let your coding agent scan, fix and re-test security issues.
 - [How to check if users can see other users' data (IDOR)](https://percivalhq.dev/idor-check/): Test whether one user can read another user's records.

@@ -1,7 +1,7 @@
 """Content for percivalhq.dev guide pages. Rendered by build.py."""
 
-UPDATED = "2026-12-20"
-UPDATED_TEXT = "20 December 2026"
+UPDATED = "2026-12-21"
+UPDATED_TEXT = "21 December 2026"
 
 TRY = """<div class="try">
 <h2>Check your app in one command</h2>
@@ -329,3 +329,8 @@ faq=[
 ("Is Percival a Snyk alternative?", "For solo builders checking an AI-built app before launch, yes. Percival covers leaked keys, dependency CVEs and risky code, and adds attack-based checks like cross-user data access. Teams that need dashboards and policy enforcement across many repos may still want a platform like Snyk."),
 ],
 ))
+
+
+# Second batch: insert after the first two guides so the hub reads in a sensible order.
+from pages_more import MORE  # noqa: E402
+PAGES[2:2] = MORE

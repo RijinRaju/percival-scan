@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://percivalhq.dev/</loc><lastmod>2026-12-20</lastmod><priority>1.0</priority></url>
-  <url><loc>https://percivalhq.dev/guides/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://percivalhq.dev/faq/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
-  <url><loc>https://percivalhq.dev/vibe-coding-security-checklist/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://percivalhq.dev/supabase-service-role-key-exposed/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://percivalhq.dev/lovable-app-security/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://percivalhq.dev/security-mcp-server/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://percivalhq.dev/idor-check/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://percivalhq.dev/ai-hallucinated-packages/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://percivalhq.dev/alternatives/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://percivalhq.dev/</loc><lastmod>2026-12-21</lastmod><priority>1.0</priority></url>
+  <url><loc>https://percivalhq.dev/guides/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://percivalhq.dev/faq/</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://percivalhq.dev/vibe-coding-security-checklist/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://percivalhq.dev/supabase-service-role-key-exposed/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://percivalhq.dev/supabase-rls-check/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://percivalhq.dev/nextjs-api-route-security/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://percivalhq.dev/stripe-secret-key-exposed/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://percivalhq.dev/lovable-app-security/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://percivalhq.dev/security-mcp-server/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://percivalhq.dev/idor-check/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://percivalhq.dev/ai-hallucinated-packages/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://percivalhq.dev/alternatives/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 </urlset>
