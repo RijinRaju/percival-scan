@@ -162,10 +162,16 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:13.
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
-.inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px;text-align:left}
+.inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;text-align:left}
 @media(max-width:820px){.inst{grid-template-columns:minmax(0,1fr)}}
 .inst pre,.after pre{background:#000;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--ink);margin-top:4px}
 .inst .card p{margin-top:12px}
+.uv{margin-top:40px;text-align:left}
+.uv h3{font-size:15px;margin-top:20px}
+.uv .cmd{display:flex;justify-content:space-between;margin-top:8px;background:#000;color:var(--ink)}
+.uv p:last-child{margin-top:20px}
+.uv a,.need a{color:var(--ink)}
+.need{margin-top:12px;font-size:14px;color:var(--soft)}
 .after{max-width:640px;margin:36px auto 0;text-align:left;border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--card)}
 .after p{color:var(--soft);font-size:15px;margin:8px 0}
 .sub a{color:var(--ink)}
@@ -200,7 +206,8 @@ footer a:hover{color:var(--ink)}
       <a class="btn pri" href="#install" data-umami-event="hero-start-free">Start free</a>
       <a class="btn" href="#how" data-umami-event="hero-how">See how it works</a>
     </div>
-    <div class="cmd"><code id="cmd"><span>$</span> uvx percivalhq scan</code><button type="button" id="copy" data-umami-event="copy-scan-command">Copy</button></div>
+    <div class="cmd"><code id="cmd"><span>$</span> uvx percivalhq scan</code><button type="button" data-copy="uvx percivalhq scan" data-umami-event="copy-scan-command">Copy</button></div>
+    <p class="need">Don't have uv? <a href="#install" data-umami-event="hero-install-uv">Install it first</a></p>
 
     <div class="shot" aria-label="Example scan result">
       <div class="bar"><i></i><i></i><i></i><span>percival scan · my-saas-app</span></div>
@@ -265,10 +272,19 @@ footer a:hover{color:var(--ink)}
 <section class="band" id="install" style="padding-top:0">
   <div class="wrap center">
     <h2>Start free in two minutes</h2>
-    <p class="sub" style="margin-top:16px">You need <a href="https://docs.astral.sh/uv/getting-started/installation/" rel="noopener">uv</a>. Docker is optional. No account, no API key.</p>
+    <p class="sub" style="margin-top:16px">Docker is optional. No account, no API key.</p>
+    <div class="card uv">
+      <span class="n">Step 1: Install uv</span>
+      <p><a href="https://docs.astral.sh/uv/getting-started/installation/" rel="noopener">uv</a> is the free tool that downloads and runs Percival. Already have it? Skip to step 2.</p>
+      <h3>Mac or Linux</h3>
+      <div class="cmd"><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code><button type="button" aria-label="Copy the Mac or Linux command" data-copy="curl -LsSf https://astral.sh/uv/install.sh | sh" data-umami-event="copy-uv-unix">Copy</button></div>
+      <h3>Windows (PowerShell)</h3>
+      <div class="cmd"><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code><button type="button" aria-label="Copy the Windows command" data-copy='powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"' data-umami-event="copy-uv-windows">Copy</button></div>
+      <p>Then open a new terminal so it can find uv.</p>
+    </div>
     <div class="inst">
-      <div class="card"><span class="n">With Claude Code</span><pre><code>claude mcp add percival -- uvx percivalhq mcp</code></pre><p>Then ask: “Run a security check on this app.”</p></div>
-      <div class="card"><span class="n">In any terminal</span><pre><code>uvx percivalhq scan</code></pre><p>Run it from your project folder.</p></div>
+      <div class="card"><span class="n">Step 2: With Claude Code</span><pre><code>claude mcp add percival -- uvx percivalhq mcp</code></pre><p>Then ask: “Run a security check on this app.”</p></div>
+      <div class="card"><span class="n">Or step 2: In any terminal</span><pre><code>uvx percivalhq scan</code></pre><p>Run it from your project folder.</p></div>
     </div>
   </div>
 </section>
@@ -359,10 +375,9 @@ footer a:hover{color:var(--ink)}
 </dialog>
 
 <script>
-{
-  const btn = document.getElementById("copy");
+for (const btn of document.querySelectorAll("[data-copy]")) {
   btn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText("uvx percivalhq scan"); btn.textContent = "Copied"; }
+    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "Copied"; }
     catch (e) { btn.textContent = "Select it"; }
     setTimeout(() => { btn.textContent = "Copy"; }, 1800);
   });
