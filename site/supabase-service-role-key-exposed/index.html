@@ -56,7 +56,7 @@
 <li>Move every use of the service role key into server-only code: an API route, a server action, or a Supabase Edge Function.</li>
 <li>Rename the variable so it has no public prefix, for example <code>SUPABASE_SERVICE_ROLE_KEY</code>.</li>
 <li>Rotate the key in the Supabase dashboard. A key that was ever public must be treated as stolen.</li>
-<li>Make sure Row Level Security is turned on for every table the anon key can reach, with policies that limit each user to their own rows.</li>
+<li>Make sure <a href="/supabase-rls-check/">Row Level Security</a> is turned on for every table the anon key can reach, with policies that limit each user to their own rows.</li>
 </ol>
 
 <h2>Also check: can users read each other's rows?</h2>
@@ -74,7 +74,7 @@
 <details><summary>Is it safe to expose the Supabase anon key?</summary><p>Yes, the anon key is designed to be public, as long as Row Level Security is enabled with correct policies on every table. The service_role key must never be public.</p></details>
 <details><summary>I deleted the key from my code. Am I safe?</summary><p>No. If it was ever deployed or pushed to a public repo, rotate it in the Supabase dashboard. Old builds, caches and git history can still contain it.</p></details>
 <details><summary>Does Percival upload my keys?</summary><p>No. Percival runs on your machine and replaces your real keys with fake values before it starts your app.</p></details>
-<h2>Related guides</h2><div class="cards"><a href="/vibe-coding-security-checklist/"><b>Vibe coding security checklist</b><span>12 checks to run on an AI-built app before it goes live.</span></a><a href="/supabase-rls-check/"><b>Supabase RLS check</b><span>Check that Row Level Security protects every table.</span></a><a href="/nextjs-api-route-security/"><b>Next.js API route security</b><span>Make sure every API route and server action checks login.</span></a><a href="/stripe-secret-key-exposed/"><b>Stripe secret key exposed</b><span>Roll a leaked sk_live_ key and stop it leaking again.</span></a></div>
+<h2>Related guides</h2><div class="cards"><a href="/supabase-rls-check/"><b>Supabase RLS check</b><span>Check that Row Level Security protects every table.</span></a><a href="/nextjs-api-route-security/"><b>Next.js API route security</b><span>Make sure every API route and server action checks login.</span></a><a href="/stripe-secret-key-exposed/"><b>Stripe secret key exposed</b><span>Roll a leaked sk_live_ key and stop it leaking again.</span></a><a href="/claude-code-security-scan/"><b>Free security scan for apps built with Claude Code</b><span>Scan a Claude Code app for free and let Claude fix what it finds.</span></a></div>
 </main>
 <footer><div class="wrap">
 <span>© PercivalHQ · Free security scanner for AI-built apps</span>

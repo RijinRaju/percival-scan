@@ -107,7 +107,9 @@ def write(path, text):
 
 
 def related(cur):
-    others = [p for p in PAGES if p["slug"] != cur][:4]
+    # Rotate through the guides so every page gets related links, not just the first four.
+    i = next(n for n, p in enumerate(PAGES) if p["slug"] == cur)
+    others = [PAGES[(i + k) % len(PAGES)] for k in range(1, 5)]
     return '<h2>Related guides</h2><div class="cards">' + "".join(
         f'<a href="/{p["slug"]}/"><b>{esc(p["h1"].split(":")[0])}</b><span>{esc(p["card"])}</span></a>' for p in others) + "</div>"
 
