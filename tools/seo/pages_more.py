@@ -136,3 +136,42 @@ faq=[
 ("I leaked a test key (sk_test_). Do I need to roll it?", "Test keys can't move real money, but roll it anyway and fix the leak, because the same mistake will leak the live key next."),
 ],
 ))
+
+# ---------------------------------------------------------------- claude code scan
+MORE.append(dict(
+slug="claude-code-security-scan",
+nav="Claude Code scan",
+title="Free Security Scan for Apps Built with Claude Code",
+description="How to scan a vibe-coded app built with Claude Code for security holes for free: /security-review, a security MCP server, and a live attack scan.",
+h1="Free security scan for apps built with Claude Code",
+card="Scan a Claude Code app for free and let Claude fix what it finds.",
+lede="To scan an app built with Claude Code for security issues for free, combine two things. Claude Code's built-in /security-review reads your changes for risky code. A local scanner such as Percival runs your app and attacks it, then hands each proven finding to Claude over MCP so Claude can fix it and re-test. Both run on your machine and Percival needs no account or API key.",
+body="""
+<h2>Option 1: /security-review (reads code)</h2>
+<p>Claude Code ships a <code>/security-review</code> command that reviews your pending changes for security problems. It is a good first pass on new code. It is a review, not a test: it does not run your app, so it cannot show that a route really returns another user's data.</p>
+
+<h2>Option 2: Percival over MCP (attacks the running app)</h2>
+<p>Percival is a free scanner built for vibe-coded apps. Add it to Claude Code once:</p>
+<pre><code>claude mcp add percival -- uvx percivalhq mcp</code></pre>
+<p>Then ask Claude: “Run a Percival scan and fix what it finds.” Percival reads your code, starts a private copy of your app with fake keys, and sends real attacks. Each finding comes with the exact request that proved it. Claude edits the code, then calls <code>retest</code> to send the same attack again. Setup details for Cursor and Windsurf are on the <a href="/security-mcp-server/">security MCP server</a> page.</p>
+<p>Without MCP, run it in a terminal from your project folder:</p>
+<pre><code>uvx percivalhq scan</code></pre>
+
+<h2>What a Claude Code app usually gets wrong</h2>
+<ul>
+<li>API routes that check login but not ownership, so one user can read another's data (<a href="/idor-check/">IDOR</a>).</li>
+<li>Secret keys in the browser bundle, such as a <a href="/supabase-service-role-key-exposed/">Supabase service role key</a> or a <a href="/stripe-secret-key-exposed/">Stripe secret key</a>.</li>
+<li>Tables with <a href="/supabase-rls-check/">Row Level Security</a> off.</li>
+<li><a href="/nextjs-api-route-security/">Next.js API routes and server actions</a> with no session check.</li>
+<li><a href="/ai-hallucinated-packages/">Packages that do not exist</a> or are typosquats.</li>
+</ul>
+<p>The full list is in the <a href="/vibe-coding-security-checklist/">vibe coding security checklist</a>.</p>
+
+<h2>Other free options</h2>
+<p>Gitleaks finds secrets in git history, and Supabase's Security Advisor flags database settings. For hosted scanners that check a deployed URL, see the <a href="/alternatives/">comparison of free vibe coding security scanners</a>.</p>
+""",
+faq=[
+("Is there a free Claude Code security scanner?", "Yes. Claude Code's /security-review is built in, and Percival is a free MCP server and CLI that attacks a local copy of your app and lets Claude fix each finding."),
+("Does Percival send my code to Anthropic or anyone else?", "No. Percival runs on your machine and calls no AI model. Claude Code already has your code; Percival only gives it findings."),
+],
+))
