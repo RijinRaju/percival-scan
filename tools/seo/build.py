@@ -10,7 +10,7 @@ OUT = pathlib.Path(sys.argv[1])
 
 LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" fill="#fff" d="M17 11H47V37H27V53H17ZM27 20V28H37V20Z"/><rect x="27" y="20" width="10" height="8" fill="#ff7a1a"/></svg>'
 
-ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Percival", "url": SITE + "/",
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "PercivalHQ", "alternateName": ["Percival", "Percival security scanner"], "url": SITE + "/",
        "logo": SITE + "/favicon.svg",
        "sameAs": ["https://pypi.org/project/percivalhq/", "https://github.com/RijinRaju/percival-scan"]}
 
@@ -47,7 +47,7 @@ def head(title, desc, path, ld, extra=""):
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Percival">
+<meta property="og:site_name" content="PercivalHQ">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -75,7 +75,7 @@ def head(title, desc, path, ld, extra=""):
 
 
 FOOT = """<footer><div class="wrap">
-<span>© Percival · Free security scanner for AI-built apps</span>
+<span>© PercivalHQ · Free security scanner for AI-built apps</span>
 <span><a href="/">Home</a> · <a href="/guides/">Guides</a> · <a href="/vibe-coding-security-checklist/">Checklist</a> · <a href="/alternatives/">Compare</a> · <a href="/faq/">FAQ</a> · <a href="https://pypi.org/project/percivalhq/" rel="noopener">PyPI</a> · <a href="/#report">Report an issue</a></span>
 </div></footer>
 </body>

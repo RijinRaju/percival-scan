@@ -9,7 +9,7 @@ agent fix it over MCP.
 uvx percivalhq scan
 ```
 
-Guides: [vibe coding security checklist](https://percivalhq.dev/vibe-coding-security-checklist/) ·
+Guides: [vibe coding security checklist](CHECKLIST.md) ·
 [Supabase RLS check](https://percivalhq.dev/supabase-rls-check/) ·
 [security MCP server](https://percivalhq.dev/security-mcp-server/) ·
 [all guides](https://percivalhq.dev/guides/)
