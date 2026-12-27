@@ -40,7 +40,7 @@
 <p class="lede">Your Supabase anon key is public, so any table without Row Level Security can be read by anyone who opens your site. To check, look for tables with RLS disabled in the Supabase dashboard, then query them with the anon key from outside your app. Turn RLS on for every table in the public schema and add a policy such as auth.uid() = user_id.</p>
 
 <h2>Why this matters</h2>
-<p>Apps built with Lovable, Bolt and other builders often talk to Supabase straight from the browser. That is safe only if every table has Row Level Security (RLS) with policies that limit each user to their own rows. Without RLS, the anon key in your page source works like a read key for the whole table.</p>
+<p>Apps built with <a href="/lovable-app-security/">Lovable</a>, Bolt and other builders often talk to Supabase straight from the browser. That is safe only if every table has Row Level Security (RLS) with policies that limit each user to their own rows. Without RLS, the anon key in your page source works like a read key for the whole table.</p>
 
 <h2>Check 1: which tables have RLS off</h2>
 <p>In the Supabase dashboard, open <b>Table Editor</b>. Tables without RLS show a warning label. You can also run this in the SQL editor:</p>
@@ -82,7 +82,7 @@ with check ( auth.uid() = user_id );</code></pre>
 </div><h2>Questions</h2>
 <details><summary>Is the Supabase anon key a secret?</summary><p>No. It is designed to be public. Your data is protected by Row Level Security policies, not by hiding the anon key.</p></details>
 <details><summary>Does turning on RLS break my app?</summary><p>With RLS on and no policies, the anon key can read nothing, so queries return empty results until you add policies. Add a policy per action (select, insert, update, delete) for each table.</p></details>
-<h2>Related guides</h2><div class="cards"><a href="/vibe-coding-security-checklist/"><b>Vibe coding security checklist</b><span>12 checks to run on an AI-built app before it goes live.</span></a><a href="/supabase-service-role-key-exposed/"><b>Supabase service role key exposed in the frontend</b><span>Find secret keys shipped to the browser, and rotate them.</span></a><a href="/nextjs-api-route-security/"><b>Next.js API route security</b><span>Make sure every API route and server action checks login.</span></a><a href="/stripe-secret-key-exposed/"><b>Stripe secret key exposed</b><span>Roll a leaked sk_live_ key and stop it leaking again.</span></a></div>
+<h2>Related guides</h2><div class="cards"><a href="/nextjs-api-route-security/"><b>Next.js API route security</b><span>Make sure every API route and server action checks login.</span></a><a href="/stripe-secret-key-exposed/"><b>Stripe secret key exposed</b><span>Roll a leaked sk_live_ key and stop it leaking again.</span></a><a href="/claude-code-security-scan/"><b>Free security scan for apps built with Claude Code</b><span>Scan a Claude Code app for free and let Claude fix what it finds.</span></a><a href="/lovable-app-security/"><b>Is my Lovable app secure? How to check a Lovable, Bolt or v0 app</b><span>Check an app from Lovable, Bolt, v0 or Replit before launch.</span></a></div>
 </main>
 <footer><div class="wrap">
 <span>© PercivalHQ · Free security scanner for AI-built apps</span>

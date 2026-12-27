@@ -42,7 +42,7 @@
 <p>AI coding tools are good at making features work. They are much worse at the parts nobody sees in a demo: who is allowed to read which row, which key is safe to ship to the browser, and what happens when someone sends a request your UI never would. The list below covers the mistakes that show up again and again in apps built with Cursor, Claude Code, Lovable, Bolt, v0 and Replit.</p>
 
 <h2>1. No secret keys in the browser</h2>
-<p>Anything in your frontend bundle is public. A Supabase <code>service_role</code> key, a Stripe secret key (<code>sk_live_</code>), or an OpenAI or Anthropic key in client code gives anyone full access. Watch for secrets in variables prefixed <code>NEXT_PUBLIC_</code> or <code>VITE_</code>, because those prefixes tell the build to ship them to every visitor. Read more: <a href="/supabase-service-role-key-exposed/">Supabase service role key exposed</a>.</p>
+<p>Anything in your frontend bundle is public. A Supabase <code>service_role</code> key, a <a href="/stripe-secret-key-exposed/">Stripe secret key</a> (<code>sk_live_</code>), or an OpenAI or Anthropic key in client code gives anyone full access. Watch for secrets in variables prefixed <code>NEXT_PUBLIC_</code> or <code>VITE_</code>, because those prefixes tell the build to ship them to every visitor. Read more: <a href="/supabase-service-role-key-exposed/">Supabase service role key exposed</a>.</p>
 
 <h2>2. No .env or key files in git</h2>
 <p>Check that <code>.env</code>, <code>.env.local</code>, <code>.pem</code> and <code>.key</code> files and cloud service-account JSON files are in <code>.gitignore</code> and not in your git history. A key that was ever pushed to a public repo should be rotated, not just deleted.</p>
@@ -78,7 +78,7 @@
 <p>Set a Content-Security-Policy, <code>X-Frame-Options</code> or <code>frame-ancestors</code>, <code>X-Content-Type-Options: nosniff</code>, a Referrer-Policy and HSTS, and hide framework version banners.</p>
 
 <h2>How to automate this checklist</h2>
-<p>Doing all twelve by hand takes an afternoon. Percival runs them for you: the static checks finish in seconds, then it starts your app on <code>127.0.0.1</code> (in Docker when available) with fake keys and sends real, read-only requests to prove each issue. If you use Claude Code, Cursor or Windsurf, the agent gets the findings over MCP, writes the fixes, and asks Percival to re-attack until each one is closed.</p>
+<p>Doing all twelve by hand takes an afternoon. Percival runs them for you: the static checks finish in seconds, then it starts your app on <code>127.0.0.1</code> (in Docker when available) with fake keys and sends real, read-only requests to prove each issue. If you use Claude Code, Cursor or Windsurf, the agent gets the findings <a href="/security-mcp-server/">over MCP</a>, writes the fixes, and asks Percival to re-attack until each one is closed.</p>
 <p>To block a deploy when something serious is found, add this to your deploy script or CI:</p>
 <pre><code>uvx percivalhq scan --static-only --fail-on high</code></pre>
 <div class="try">

@@ -41,7 +41,7 @@
 
 <h2>The common problems</h2>
 <ul>
-<li><b>Open tables.</b> The browser talks to Supabase directly with the anon key. Without Row Level Security, anyone with that key can read the whole table.</li>
+<li><b>Open tables.</b> The browser talks to Supabase directly with the anon key. Without <a href="/supabase-rls-check/">Row Level Security</a>, anyone with that key can read the whole table.</li>
 <li><b>Admin keys in the frontend.</b> The service role key, or a Stripe or OpenAI secret, added to client code to make an error go away. See <a href="/supabase-service-role-key-exposed/">how to check and fix exposed keys</a>.</li>
 <li><b>Cross-user data access.</b> One user changes an id in a URL or request and sees someone else's data. See <a href="/idor-check/">the IDOR check</a>.</li>
 <li><b>Invented packages.</b> Dependencies that never existed, or that a stranger has since published. See <a href="/ai-hallucinated-packages/">AI-hallucinated packages</a>.</li>
@@ -57,7 +57,7 @@
 <p>You can also scan the deployed preview: <code>uvx percivalhq scan --url https://your-preview-url</code>. Only scan apps you own.</p>
 
 <h2>Fixing what it finds</h2>
-<p>Paste the findings into Lovable's chat, or open the cloned repo in Claude Code or Cursor with Percival connected over MCP, and ask the agent to fix and re-check each one. Percival's <code>retest</code> tool sends the same attack again so you know the hole is closed, not just hidden.</p>
+<p>Paste the findings into Lovable's chat, or open the cloned repo in Claude Code or Cursor with <a href="/security-mcp-server/">Percival connected over MCP</a>, and ask the agent to fix and re-check each one. Percival's <code>retest</code> tool sends the same attack again so you know the hole is closed, not just hidden.</p>
 
 <h2>Is Lovable's built-in security scan enough?</h2>
 <p>It's a good first step and you should use it. It works only inside Lovable. A separate scan that sends real requests to your running app catches problems in your API logic, such as one user reading another's records through your own endpoint, that a configuration check can't see.</p>
@@ -70,7 +70,7 @@
 </div><h2>Questions</h2>
 <details><summary>Does Percival work with Bolt, v0 and Replit apps?</summary><p>Yes, once you have the code locally. Percival supports Next.js, React, Express and FastAPI apps, including Supabase and Stripe.</p></details>
 <details><summary>Do I need to know security to use it?</summary><p>No. Each finding is explained in plain English, and your coding agent can write the fix.</p></details>
-<h2>Related guides</h2><div class="cards"><a href="/vibe-coding-security-checklist/"><b>Vibe coding security checklist</b><span>12 checks to run on an AI-built app before it goes live.</span></a><a href="/supabase-service-role-key-exposed/"><b>Supabase service role key exposed in the frontend</b><span>Find secret keys shipped to the browser, and rotate them.</span></a><a href="/supabase-rls-check/"><b>Supabase RLS check</b><span>Check that Row Level Security protects every table.</span></a><a href="/nextjs-api-route-security/"><b>Next.js API route security</b><span>Make sure every API route and server action checks login.</span></a></div>
+<h2>Related guides</h2><div class="cards"><a href="/security-mcp-server/"><b>A security MCP server for Claude Code, Cursor and Windsurf</b><span>Let your coding agent scan, fix and re-test security issues.</span></a><a href="/idor-check/"><b>How to check if users can see other users&#x27; data (IDOR)</b><span>Test whether one user can read another user&#x27;s records.</span></a><a href="/ai-hallucinated-packages/"><b>AI-hallucinated packages and slopsquatting</b><span>Catch invented, typosquatted and brand-new packages.</span></a><a href="/alternatives/"><b>Free vibe coding security scanners compared (2026)</b><span>ScanVibe, SimplyScan, VibeGuard, VibeWShield, VibeDoctor and Percival.</span></a></div>
 </main>
 <footer><div class="wrap">
 <span>© PercivalHQ · Free security scanner for AI-built apps</span>

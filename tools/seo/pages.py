@@ -26,7 +26,7 @@ body="""
 <p>AI coding tools are good at making features work. They are much worse at the parts nobody sees in a demo: who is allowed to read which row, which key is safe to ship to the browser, and what happens when someone sends a request your UI never would. The list below covers the mistakes that show up again and again in apps built with Cursor, Claude Code, Lovable, Bolt, v0 and Replit.</p>
 
 <h2>1. No secret keys in the browser</h2>
-<p>Anything in your frontend bundle is public. A Supabase <code>service_role</code> key, a Stripe secret key (<code>sk_live_</code>), or an OpenAI or Anthropic key in client code gives anyone full access. Watch for secrets in variables prefixed <code>NEXT_PUBLIC_</code> or <code>VITE_</code>, because those prefixes tell the build to ship them to every visitor. Read more: <a href="/supabase-service-role-key-exposed/">Supabase service role key exposed</a>.</p>
+<p>Anything in your frontend bundle is public. A Supabase <code>service_role</code> key, a <a href="/stripe-secret-key-exposed/">Stripe secret key</a> (<code>sk_live_</code>), or an OpenAI or Anthropic key in client code gives anyone full access. Watch for secrets in variables prefixed <code>NEXT_PUBLIC_</code> or <code>VITE_</code>, because those prefixes tell the build to ship them to every visitor. Read more: <a href="/supabase-service-role-key-exposed/">Supabase service role key exposed</a>.</p>
 
 <h2>2. No .env or key files in git</h2>
 <p>Check that <code>.env</code>, <code>.env.local</code>, <code>.pem</code> and <code>.key</code> files and cloud service-account JSON files are in <code>.gitignore</code> and not in your git history. A key that was ever pushed to a public repo should be rotated, not just deleted.</p>
@@ -62,7 +62,7 @@ body="""
 <p>Set a Content-Security-Policy, <code>X-Frame-Options</code> or <code>frame-ancestors</code>, <code>X-Content-Type-Options: nosniff</code>, a Referrer-Policy and HSTS, and hide framework version banners.</p>
 
 <h2>How to automate this checklist</h2>
-<p>Doing all twelve by hand takes an afternoon. Percival runs them for you: the static checks finish in seconds, then it starts your app on <code>127.0.0.1</code> (in Docker when available) with fake keys and sends real, read-only requests to prove each issue. If you use Claude Code, Cursor or Windsurf, the agent gets the findings over MCP, writes the fixes, and asks Percival to re-attack until each one is closed.</p>
+<p>Doing all twelve by hand takes an afternoon. Percival runs them for you: the static checks finish in seconds, then it starts your app on <code>127.0.0.1</code> (in Docker when available) with fake keys and sends real, read-only requests to prove each issue. If you use Claude Code, Cursor or Windsurf, the agent gets the findings <a href="/security-mcp-server/">over MCP</a>, writes the fixes, and asks Percival to re-attack until each one is closed.</p>
 <p>To block a deploy when something serious is found, add this to your deploy script or CI:</p>
 <pre><code>uvx percivalhq scan --static-only --fail-on high</code></pre>
 """,
@@ -100,7 +100,7 @@ body="""
 <li>Move every use of the service role key into server-only code: an API route, a server action, or a Supabase Edge Function.</li>
 <li>Rename the variable so it has no public prefix, for example <code>SUPABASE_SERVICE_ROLE_KEY</code>.</li>
 <li>Rotate the key in the Supabase dashboard. A key that was ever public must be treated as stolen.</li>
-<li>Make sure Row Level Security is turned on for every table the anon key can reach, with policies that limit each user to their own rows.</li>
+<li>Make sure <a href="/supabase-rls-check/">Row Level Security</a> is turned on for every table the anon key can reach, with policies that limit each user to their own rows.</li>
 </ol>
 
 <h2>Also check: can users read each other's rows?</h2>
@@ -128,7 +128,7 @@ lede="Lovable, Bolt, v0 and Replit apps most often fail on the same three things
 body="""
 <h2>The common problems</h2>
 <ul>
-<li><b>Open tables.</b> The browser talks to Supabase directly with the anon key. Without Row Level Security, anyone with that key can read the whole table.</li>
+<li><b>Open tables.</b> The browser talks to Supabase directly with the anon key. Without <a href="/supabase-rls-check/">Row Level Security</a>, anyone with that key can read the whole table.</li>
 <li><b>Admin keys in the frontend.</b> The service role key, or a Stripe or OpenAI secret, added to client code to make an error go away. See <a href="/supabase-service-role-key-exposed/">how to check and fix exposed keys</a>.</li>
 <li><b>Cross-user data access.</b> One user changes an id in a URL or request and sees someone else's data. See <a href="/idor-check/">the IDOR check</a>.</li>
 <li><b>Invented packages.</b> Dependencies that never existed, or that a stranger has since published. See <a href="/ai-hallucinated-packages/">AI-hallucinated packages</a>.</li>
@@ -144,7 +144,7 @@ body="""
 <p>You can also scan the deployed preview: <code>uvx percivalhq scan --url https://your-preview-url</code>. Only scan apps you own.</p>
 
 <h2>Fixing what it finds</h2>
-<p>Paste the findings into Lovable's chat, or open the cloned repo in Claude Code or Cursor with Percival connected over MCP, and ask the agent to fix and re-check each one. Percival's <code>retest</code> tool sends the same attack again so you know the hole is closed, not just hidden.</p>
+<p>Paste the findings into Lovable's chat, or open the cloned repo in Claude Code or Cursor with <a href="/security-mcp-server/">Percival connected over MCP</a>, and ask the agent to fix and re-check each one. Percival's <code>retest</code> tool sends the same attack again so you know the hole is closed, not just hidden.</p>
 
 <h2>Is Lovable's built-in security scan enough?</h2>
 <p>It's a good first step and you should use it. It works only inside Lovable. A separate scan that sends real requests to your running app catches problems in your API logic, such as one user reading another's records through your own endpoint, that a configuration check can't see.</p>
@@ -188,7 +188,7 @@ body="""
 <p>An agent reviewing its own code gives you opinions. A scanner that runs your app and sends real requests gives you evidence: this URL, as this user, returned that data. The agent then has something concrete to fix, and a test that proves the fix worked. Percival's checks are deterministic, so the same code gives the same result every time.</p>
 
 <h2>What it checks</h2>
-<p>Leaked keys, cross-user data access (IDOR), API routes with no login, SQL and NoSQL injection, XSS, SSRF, open redirects, invented and typosquatted packages, dependency CVEs, error leaks, weak sessions and JWTs, CORS and security headers. See the <a href="/vibe-coding-security-checklist/">full checklist</a>.</p>
+<p>Leaked keys, <a href="/idor-check/">cross-user data access (IDOR)</a>, API routes with no login, SQL and NoSQL injection, XSS, SSRF, open redirects, <a href="/ai-hallucinated-packages/">invented and typosquatted packages</a>, dependency CVEs, error leaks, weak sessions and JWTs, CORS and security headers. See the <a href="/vibe-coding-security-checklist/">full checklist</a>.</p>
 """,
 faq=[
 ("Does the MCP server send my code to an AI model?", "No. Percival itself never calls an AI model. Your coding agent already has your code; Percival only gives it findings."),
@@ -235,7 +235,7 @@ owns = ["/api/notes/2"]</code></pre>
 <h2>How to fix it</h2>
 <ul>
 <li>In every handler, filter by the current user: <code>where id = :id and user_id = :currentUser</code>.</li>
-<li>With Supabase, enable Row Level Security and add a policy such as <code>auth.uid() = user_id</code>.</li>
+<li>With Supabase, enable <a href="/supabase-rls-check/">Row Level Security</a> and add a policy such as <code>auth.uid() = user_id</code>.</li>
 <li>Return 404 rather than 403 for records the user doesn't own, so ids can't be probed.</li>
 <li>Re-run the test after the fix. With Percival connected to your agent, <code>retest</code> does this for you.</li>
 </ul>
@@ -342,7 +342,7 @@ body="""
 
 <h2>When Percival fits</h2>
 <ul>
-<li>You build with Claude Code, Cursor, Windsurf or Lovable and want a check before you deploy.</li>
+<li>You build with <a href="/claude-code-security-scan/">Claude Code</a>, Cursor, Windsurf or <a href="/lovable-app-security/">Lovable</a> and want a check before you deploy.</li>
 <li>You don't want to upload your code or your keys anywhere.</li>
 <li>You want proof, not a list of maybes, and you want your agent to do the fixing.</li>
 </ul>

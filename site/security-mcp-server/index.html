@@ -62,7 +62,7 @@
 <p>An agent reviewing its own code gives you opinions. A scanner that runs your app and sends real requests gives you evidence: this URL, as this user, returned that data. The agent then has something concrete to fix, and a test that proves the fix worked. Percival's checks are deterministic, so the same code gives the same result every time.</p>
 
 <h2>What it checks</h2>
-<p>Leaked keys, cross-user data access (IDOR), API routes with no login, SQL and NoSQL injection, XSS, SSRF, open redirects, invented and typosquatted packages, dependency CVEs, error leaks, weak sessions and JWTs, CORS and security headers. See the <a href="/vibe-coding-security-checklist/">full checklist</a>.</p>
+<p>Leaked keys, <a href="/idor-check/">cross-user data access (IDOR)</a>, API routes with no login, SQL and NoSQL injection, XSS, SSRF, open redirects, <a href="/ai-hallucinated-packages/">invented and typosquatted packages</a>, dependency CVEs, error leaks, weak sessions and JWTs, CORS and security headers. See the <a href="/vibe-coding-security-checklist/">full checklist</a>.</p>
 <div class="try">
 <h2>Check your app in one command</h2>
 <p>Percival is a free security scanner that runs on your laptop. It reads your code, starts a private copy of your app with fake keys, attacks it, and hands each proven issue to your coding agent to fix.</p>
@@ -72,7 +72,7 @@
 </div><h2>Questions</h2>
 <details><summary>Does the MCP server send my code to an AI model?</summary><p>No. Percival itself never calls an AI model. Your coding agent already has your code; Percival only gives it findings.</p></details>
 <details><summary>Does it cost anything?</summary><p>No. Percival is free, with unlimited scans and retests and no account.</p></details>
-<h2>Related guides</h2><div class="cards"><a href="/vibe-coding-security-checklist/"><b>Vibe coding security checklist</b><span>12 checks to run on an AI-built app before it goes live.</span></a><a href="/supabase-service-role-key-exposed/"><b>Supabase service role key exposed in the frontend</b><span>Find secret keys shipped to the browser, and rotate them.</span></a><a href="/supabase-rls-check/"><b>Supabase RLS check</b><span>Check that Row Level Security protects every table.</span></a><a href="/nextjs-api-route-security/"><b>Next.js API route security</b><span>Make sure every API route and server action checks login.</span></a></div>
+<h2>Related guides</h2><div class="cards"><a href="/idor-check/"><b>How to check if users can see other users&#x27; data (IDOR)</b><span>Test whether one user can read another user&#x27;s records.</span></a><a href="/ai-hallucinated-packages/"><b>AI-hallucinated packages and slopsquatting</b><span>Catch invented, typosquatted and brand-new packages.</span></a><a href="/alternatives/"><b>Free vibe coding security scanners compared (2026)</b><span>ScanVibe, SimplyScan, VibeGuard, VibeWShield, VibeDoctor and Percival.</span></a><a href="/vibe-coding-security-checklist/"><b>Vibe coding security checklist</b><span>12 checks to run on an AI-built app before it goes live.</span></a></div>
 </main>
 <footer><div class="wrap">
 <span>© PercivalHQ · Free security scanner for AI-built apps</span>

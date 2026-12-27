@@ -68,7 +68,7 @@ owns = ["/api/notes/2"]</code></pre>
 <h2>How to fix it</h2>
 <ul>
 <li>In every handler, filter by the current user: <code>where id = :id and user_id = :currentUser</code>.</li>
-<li>With Supabase, enable Row Level Security and add a policy such as <code>auth.uid() = user_id</code>.</li>
+<li>With Supabase, enable <a href="/supabase-rls-check/">Row Level Security</a> and add a policy such as <code>auth.uid() = user_id</code>.</li>
 <li>Return 404 rather than 403 for records the user doesn't own, so ids can't be probed.</li>
 <li>Re-run the test after the fix. With Percival connected to your agent, <code>retest</code> does this for you.</li>
 </ul>
@@ -81,7 +81,7 @@ owns = ["/api/notes/2"]</code></pre>
 </div><h2>Questions</h2>
 <details><summary>What does IDOR stand for?</summary><p>Insecure direct object reference: the app trusts an id in the request and returns the object without checking the requester is allowed to see it. OWASP groups it under Broken Access Control, the top web app risk.</p></details>
 <details><summary>Can a static code scanner find IDOR?</summary><p>Rarely, because the code looks correct. It takes two real users and real requests to prove one can read the other&#x27;s data.</p></details>
-<h2>Related guides</h2><div class="cards"><a href="/vibe-coding-security-checklist/"><b>Vibe coding security checklist</b><span>12 checks to run on an AI-built app before it goes live.</span></a><a href="/supabase-service-role-key-exposed/"><b>Supabase service role key exposed in the frontend</b><span>Find secret keys shipped to the browser, and rotate them.</span></a><a href="/supabase-rls-check/"><b>Supabase RLS check</b><span>Check that Row Level Security protects every table.</span></a><a href="/nextjs-api-route-security/"><b>Next.js API route security</b><span>Make sure every API route and server action checks login.</span></a></div>
+<h2>Related guides</h2><div class="cards"><a href="/ai-hallucinated-packages/"><b>AI-hallucinated packages and slopsquatting</b><span>Catch invented, typosquatted and brand-new packages.</span></a><a href="/alternatives/"><b>Free vibe coding security scanners compared (2026)</b><span>ScanVibe, SimplyScan, VibeGuard, VibeWShield, VibeDoctor and Percival.</span></a><a href="/vibe-coding-security-checklist/"><b>Vibe coding security checklist</b><span>12 checks to run on an AI-built app before it goes live.</span></a><a href="/supabase-service-role-key-exposed/"><b>Supabase service role key exposed in the frontend</b><span>Find secret keys shipped to the browser, and rotate them.</span></a></div>
 </main>
 <footer><div class="wrap">
 <span>© PercivalHQ · Free security scanner for AI-built apps</span>

@@ -13,7 +13,7 @@ card="Check that Row Level Security protects every table.",
 lede="Your Supabase anon key is public, so any table without Row Level Security can be read by anyone who opens your site. To check, look for tables with RLS disabled in the Supabase dashboard, then query them with the anon key from outside your app. Turn RLS on for every table in the public schema and add a policy such as auth.uid() = user_id.",
 body="""
 <h2>Why this matters</h2>
-<p>Apps built with Lovable, Bolt and other builders often talk to Supabase straight from the browser. That is safe only if every table has Row Level Security (RLS) with policies that limit each user to their own rows. Without RLS, the anon key in your page source works like a read key for the whole table.</p>
+<p>Apps built with <a href="/lovable-app-security/">Lovable</a>, Bolt and other builders often talk to Supabase straight from the browser. That is safe only if every table has Row Level Security (RLS) with policies that limit each user to their own rows. Without RLS, the anon key in your page source works like a read key for the whole table.</p>
 
 <h2>Check 1: which tables have RLS off</h2>
 <p>In the Supabase dashboard, open <b>Table Editor</b>. Tables without RLS show a warning label. You can also run this in the SQL editor:</p>
