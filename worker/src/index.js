@@ -32,6 +32,11 @@ export default {
       const { success } = await env.REPORT_LIMITER.limit({ key: ip });
       if (!success) return reply(429, { error: "Too many reports from you in a short time. Try again in a minute." });
     }
+    // Cap for everyone together, so rotating IPs can't flood the repo.
+    if (env.GLOBAL_LIMITER) {
+      const { success } = await env.GLOBAL_LIMITER.limit({ key: "all" });
+      if (!success) return reply(429, { error: "We're getting a lot of reports right now. Try again in a minute." });
+    }
 
     let input;
     try {
@@ -50,7 +55,9 @@ export default {
       }
       clean[field] = value;
     }
-    const kind = KINDS[input.kind] ? input.kind : "bug";
+    const kind = typeof input.kind === "string" && Object.hasOwn(KINDS, input.kind) ? input.kind : "bug";
+    // Versions look like 0.3.0 or 0.3.0rc1; anything else is dropped.
+    if (!/^[0-9A-Za-z.+-]*$/.test(clean.version)) clean.version = "";
     const fromCli = !origin && input.source === "cli";
     if (!origin && !fromCli) return reply(403, { error: "Reports are only accepted from percivalhq.dev." });
 
@@ -89,14 +96,19 @@ function createIssue(env, payload) {
 }
 
 // Stop reporters from pinging GitHub users or teams with @mentions.
+// Also show HTML entities literally (so &#64; can't become an @) and turn images into
+// plain links (no tracking pixels).
 function quiet(text) {
-  return text.replace(/@(?=[A-Za-z0-9])/g, "@\u200b");
+  return text
+    .replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, "&amp;$1;")
+    .replace(/[@\uFF20](?=[A-Za-z0-9])/g, "@\u200b")
+    .replace(/!\[/g, "[");
 }
 
 function issueBody(kind, r, fromCli) {
   const parts = [`**What happened**\n\n${quiet(r.details)}`];
   if (r.steps) parts.push(`**Steps to reproduce**\n\n${quiet(r.steps)}`);
-  if (r.version) parts.push(`**Percival version:** \`${r.version.replace(/`/g, "")}\``);
+  if (r.version) parts.push(`**Percival version:** \`${r.version}\``);
   parts.push(fromCli ? "---\n_Crash report sent from the percivalhq CLI after the user agreed._"
     : `---\n_Sent from the ${KINDS[kind].toLowerCase()} form on percivalhq.dev._`);
   return parts.join("\n\n");
