@@ -76,7 +76,7 @@ def head(title, desc, path, ld, extra=""):
 
 FOOT = """<footer><div class="wrap">
 <span>© PercivalHQ · Free security scanner for AI-built apps</span>
-<span><a href="/">Home</a> · <a href="/guides/">Guides</a> · <a href="/vibe-coding-security-checklist/">Checklist</a> · <a href="/alternatives/">Compare</a> · <a href="/faq/">FAQ</a> · <a href="https://pypi.org/project/percivalhq/" rel="noopener">PyPI</a> · <a href="/#report">Report an issue</a></span>
+<span><a href="/">Home</a> · <a href="/guides/">Guides</a> · <a href="/vibe-coding-security-checklist/">Checklist</a> · <a href="/alternatives/">Compare</a> · <a href="/faq/">FAQ</a> · <a href="https://pypi.org/project/percivalhq/" rel="noopener">PyPI</a> · <a href="/#report">Report an issue</a> · <a href="https://buymeacoffee.com/rijin" target="_blank" rel="noopener" data-umami-event="subpage-footer-coffee">Buy me a coffee</a></span>
 </div></footer>
 </body>
 </html>
