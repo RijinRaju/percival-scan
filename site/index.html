@@ -89,6 +89,22 @@ nav .btn{min-height:38px;padding:0 16px;font-size:14px}
 .cmd span{color:var(--dim)}
 .cmd button{border:1px solid var(--line);background:#141414;color:var(--ink);border-radius:7px;min-height:34px;padding:0 12px;font:500 13px "Geist";cursor:pointer;flex:none}
 .works{margin-top:28px;font-size:14px;color:var(--dim)}
+.quick{max-width:720px;margin:0 auto;text-align:left;border:1px solid transparent;border-radius:16px;padding:22px 24px 18px;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box}
+.qhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.qt{font-size:20px;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;border:1px solid var(--line);border-radius:10px;padding:3px;background:#000}
+.tabs button{border:0;background:transparent;color:var(--soft);border-radius:7px;min-height:34px;padding:0 12px;font:500 13.5px "Geist";cursor:pointer}
+.tabs button[aria-selected=true]{background:#1a1a1a;color:var(--ink)}
+.qsteps{margin:0;padding:0;list-style:none;counter-reset:q}
+.qsteps li{counter-increment:q;position:relative;padding:14px 0 0 36px}
+.qsteps li::before{content:counter(q);position:absolute;left:0;top:14px;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#140b00;font:600 13px/24px "Geist";text-align:center}
+.qsteps p{font-size:15px;color:var(--soft)}
+.qsteps b{color:var(--ink);font-weight:600}
+.qsteps .d,.qnote{color:var(--dim)}
+.quick .cmd{display:flex;justify-content:space-between;margin-top:10px;background:#000}
+.quick .cmd.big{font-size:16px;color:var(--ink);border-color:#3a2414}
+.qnote{font-size:13.5px;margin-top:14px}
+.qnote a{color:var(--soft)}
 .works b{color:var(--soft);font-weight:500}
 
 .shot{max-width:880px;margin:clamp(48px,6vw,72px) auto 0;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;overflow:hidden;box-shadow:0 0 0 1px #ffffff05,0 40px 120px -40px #ff6a1f40}
@@ -192,22 +208,58 @@ footer a:hover{color:var(--ink)}
       <a href="#pricing">Free</a>
       <a href="#faq">FAQ</a>
       <a href="/guides/">Guides</a>
-      <a class="btn pri" href="#install" data-umami-event="nav-start-free">Start free</a>
+      <a class="btn pri" href="#start" data-umami-event="nav-start-free">Start free</a>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="pill"><i></i>For apps built with Claude Code, Cursor and Lovable</span>
-    <h1>Find security holes in your AI-built app <span class="g">before you deploy</span></h1>
-    <p class="sub">Percival runs on your laptop, attacks your app the way a hacker would, and shows you exactly what's exposed. Your coding agent fixes it for you.</p>
-    <div class="row">
-      <a class="btn pri" href="#install" data-umami-event="hero-start-free">Start free</a>
-      <a class="btn" href="#how" data-umami-event="hero-how">See how it works</a>
+    <span class="pill"><i></i>Free, no account, runs on your machine</span>
+    <h1>Find the security holes in your AI-built app <span class="g">with one command</span></h1>
+    <p class="sub">Leaked Supabase and Stripe keys, users reading each other's data, API routes that answer without a login. Percival checks your code and attacks a private copy of your app, right on your laptop. Your coding agent fixes what it finds.</p>
+
+    <div class="quick" id="start">
+      <div class="qhead">
+        <h2 class="qt">Run your first scan</h2>
+        <div class="tabs" role="tablist" aria-label="Pick your setup">
+          <button type="button" role="tab" id="tab-unix" aria-controls="q-unix" aria-selected="true" data-umami-event="quick-tab-unix">Mac / Linux</button>
+          <button type="button" role="tab" id="tab-win" aria-controls="q-win" aria-selected="false" tabindex="-1" data-umami-event="quick-tab-windows">Windows</button>
+          <button type="button" role="tab" id="tab-agent" aria-controls="q-agent" aria-selected="false" tabindex="-1" data-umami-event="quick-tab-claude-code">Claude Code</button>
+        </div>
+      </div>
+
+      <div class="qpanel" role="tabpanel" id="q-unix" aria-labelledby="tab-unix">
+        <ol class="qsteps">
+          <li><p><b>Install uv</b>, the free tool that runs Percival. <span class="d">Skip this if you have it.</span></p>
+            <div class="cmd"><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code><button type="button" aria-label="Copy the uv install command for Mac or Linux" data-copy="curl -LsSf https://astral.sh/uv/install.sh | sh" data-umami-event="copy-uv-unix">Copy</button></div></li>
+          <li><p><b>Open a new terminal in your project folder and scan.</b></p>
+            <div class="cmd big"><code><span>$</span> uvx percivalhq scan</code><button type="button" aria-label="Copy the scan command" data-copy="uvx percivalhq scan" data-umami-event="copy-scan-command">Copy</button></div></li>
+        </ol>
+      </div>
+
+      <div class="qpanel" role="tabpanel" id="q-win" aria-labelledby="tab-win" hidden>
+        <ol class="qsteps">
+          <li><p><b>Install uv</b> in PowerShell, the free tool that runs Percival. <span class="d">Skip this if you have it.</span></p>
+            <div class="cmd"><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code><button type="button" aria-label="Copy the uv install command for Windows" data-copy='powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"' data-umami-event="copy-uv-windows">Copy</button></div></li>
+          <li><p><b>Open a new terminal in your project folder and scan.</b></p>
+            <div class="cmd big"><code><span>&gt;</span> uvx percivalhq scan</code><button type="button" aria-label="Copy the scan command" data-copy="uvx percivalhq scan" data-umami-event="copy-scan-command">Copy</button></div></li>
+        </ol>
+      </div>
+
+      <div class="qpanel" role="tabpanel" id="q-agent" aria-labelledby="tab-agent" hidden>
+        <ol class="qsteps">
+          <li><p><b>Connect Percival to Claude Code.</b> <span class="d">Needs uv, see the other tabs.</span></p>
+            <div class="cmd big"><code><span>$</span> claude mcp add percival -- uvx percivalhq mcp</code><button type="button" aria-label="Copy the Claude Code command" data-copy="claude mcp add percival -- uvx percivalhq mcp" data-umami-event="copy-mcp-claude">Copy</button></div></li>
+          <li><p><b>Then ask your agent:</b> &ldquo;Run a Percival scan and fix what it finds.&rdquo;</p></li>
+        </ol>
+        <p class="qnote">Cursor and Windsurf work too. <a href="#install" data-umami-event="quick-other-agents">See setup</a></p>
+      </div>
+
+      <p class="qnote" id="quick-msg" role="status">First results print in a few seconds. Your code never leaves your machine.</p>
     </div>
-    <div class="cmd"><code id="cmd"><span>$</span> uvx percivalhq scan</code><button type="button" data-copy="uvx percivalhq scan" data-umami-event="copy-scan-command">Copy</button></div>
-    <p class="need">Don't have uv? <a href="#install" data-umami-event="hero-install-uv">Install it first</a></p>
+
+    <p class="works">Works with Next.js, React, Express and FastAPI apps, including Supabase and Stripe. Docker is optional.</p>
 
     <div class="shot" aria-label="Example scan result">
       <div class="bar"><i></i><i></i><i></i><span>percival scan · my-saas-app</span></div>
@@ -299,7 +351,7 @@ footer a:hover{color:var(--ink)}
         <div class="price">$0</div>
         <p>Everything Percival does, on every project.</p>
         <ul><li>Unlimited attack scans and retests</li><li>Leaked keys, IDOR, injection, CVEs and fake packages</li><li>Automatic fix and re-check with your coding agent</li><li>Runs on your machine. Your code stays there</li></ul>
-        <a class="btn pri" href="#install" data-umami-event="plan-free">Start free</a>
+        <a class="btn pri" href="#start" data-umami-event="plan-free">Start free</a>
       </div>
     </div>
     <p class="fine">Percival is free to use. If it helped you, you can <a href="https://buymeacoffee.com/rijin" target="_blank" rel="noopener" data-umami-event="pricing-coffee">buy me a coffee</a>.</p>
@@ -338,7 +390,7 @@ footer a:hover{color:var(--ink)}
     <h2>Ship it. <span class="g">Safely.</span></h2>
     <p class="sub">Run one scan before your next deploy. It takes a minute and might save your launch.</p>
     <div class="row">
-      <a class="btn pri" href="#install" data-umami-event="cta-start-free">Start free</a>
+      <a class="btn pri" href="#start" data-umami-event="cta-start-free">Start free</a>
       <a class="btn" href="#updates" data-umami-event="cta-updates">Get updates</a>
     </div>
   </div>
@@ -376,12 +428,40 @@ footer a:hover{color:var(--ink)}
 </dialog>
 
 <script>
+const quickMsg = document.getElementById("quick-msg");
 for (const btn of document.querySelectorAll("[data-copy]")) {
   btn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "Copied"; }
-    catch (e) { btn.textContent = "Select it"; }
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "Copied";
+      if (quickMsg && btn.closest(".quick")) {
+        quickMsg.textContent = btn.dataset.copy.includes("astral.sh")
+          ? "Copied. Paste it in a terminal, then open a new one for step 2."
+          : "Copied. Paste it in a terminal opened in your project folder.";
+      }
+    }
+    catch (err) { btn.textContent = "Select it"; }
     setTimeout(() => { btn.textContent = "Copy"; }, 1800);
   });
+}
+{
+  const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+  const pick = (tab, focus) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", (ev) => {
+      const k = ev["key"];
+      const step = k === "ArrowRight" ? 1 : k === "ArrowLeft" ? -1 : 0;
+      if (step) { ev.preventDefault(); pick(tabs[(i + step + tabs.length) % tabs.length], true); }
+    });
+  });
+  if (/Windows/i.test(navigator.userAgent)) pick(document.getElementById("tab-win"));
 }
 {
   const form = document.getElementById("signup");
